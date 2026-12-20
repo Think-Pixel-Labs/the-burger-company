@@ -2,7 +2,7 @@
 
 Concept redesign of [The Burger Company](https://theburgercompany.co/), built in plain HTML, CSS and vanilla JS. No build step, no dependencies.
 
-**Live demo:** https://kesharivaibhav111.github.io/burger/
+**Live demo:** https://think-pixel-labs.github.io/the-burger-company/
 
 ## What's here
 
