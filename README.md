@@ -1,27 +1,50 @@
-# The Burger Company — Redesign & Interactive Ordering Website
+# The Burger Company: redesign and interactive menu
 
-Presentation-ready, mobile-responsive redesign of [The Burger Company](https://theburgercompany.co/) built with plain HTML, CSS, and vanilla JavaScript.
+Concept redesign of [The Burger Company](https://theburgercompany.co/), built in plain HTML, CSS and vanilla JS. No build step, no dependencies.
 
-**Live Demo:** https://kesharivaibhav111.github.io/burger/
+**Live demo:** https://kesharivaibhav111.github.io/burger/
 
-## Highlights
+## What's here
 
-- **Logo-matched visual system:** Golden yellow (`#FBCB14`), charcoal (`#141210`), warm cream (`#FFFDF5`), and pennant red (`#E52020`) paired with `Barlow Condensed` and `Barlow`.
-- **Two-page flow:**
-  - `index.html`: Food-first hero (`₹49` starting badge), Fan Favorites strip, Explore by Category cards (deep-linking straight to filtered menu categories), Mr. Bruno & founder story, KPI strip, customer reviews, and demo franchise enquiry.
-  - `menu.html`: Dedicated full menu browser covering all 72 official items across 17 categories with search, Veg/Non-Veg toggle, Spicy/New filters, and scrollable category pills.
-- **Interactive demo ordering:** `+₹89` Meal combo upgrade, multi-variant Pasta/Popcorn/Drumsticks/Strips, ₹18–₹25 dips and add-ons, `localStorage`-persisted bag synced across pages, Dining Modes (`Delivery` / `Takeaway` / `Dine-In`), live `5% GST` rounding, inline form validation, and printable `#TBC-XXXX` demo receipt.
-- **Full-width responsive layout:** Fluid desktop expansion (`1280px+` and `1680px+`) plus mobile polish (app-style horizontal cards on phones, bottom-sheet customizer, `100dvh` drawer, `>=44px` touch targets, `env(safe-area-inset-bottom)`).
-- **Offline-ready assets:** Official brand logo, banner, and product cutouts stored locally in `assets/` with inline SVG fallback.
+| Page | What it does |
+| --- | --- |
+| `index.html` | Hero with floating dishes, price tapes, why-TBC bento, fan-favourite rail, 17 category tiles, Crunchos and Injectors spotlights, +₹89 meal deal, store experience, founder story and timeline, numbers, real guest reviews, press, outlet finder, franchise formats and enquiry form, FAQ |
+| `menu.html` | The photo menu turned into an interactive one: all 72 dishes across 17 categories with prices, search, Veg / Non-Veg, Spicy and New filters, sticky category rail with scroll-spy, card and compact views, deep links such as `menu.html?category=injectors` |
 
-## Local Development & Tests
+Ordering is a local demo: customiser (meal +₹89, sizes, dips), bag saved in `localStorage` and shared across pages, Delivery / Takeaway / Dine-In, 5% GST, validated checkout and a printable `#TBC-XXXX` receipt. Nothing is sent anywhere.
 
-```bash
-# Run unit & catalog integrity tests (Node 22+)
-node --test tests/*.test.mjs
+## Design
 
-# Preview locally
-python3 -m http.server 8080
+- Brand tokens come from the logo: yellow `#FBCB14`, ink `#141210`, cream `#FFFDF5`, red `#E52020`. Type is Barlow Condensed for display and Barlow for text.
+- Motion (in `fx.js`): scroll reveals, line-by-line headline reveal, count-up numbers, hero parallax, card tilt, magnetic buttons, scroll progress, hide-on-scroll header, fly-to-bag. All of it is skipped under `prefers-reduced-motion`; tilt, magnetic and parallax also need a fine pointer.
+- Responsive: fluid from 360px up to 1920px. Phones get a full-screen nav, horizontal dish cards, swipe rails for press and outlets, a bottom-sheet customiser and a pinned bag bar.
+- Images are the brand's own transparent cut-outs, served as WebP at 640px (about 2.7 MB for the whole `assets/` folder).
+
+## Content sources
+
+Everything on the site traces to a public source. Research notes live in `docs/research/`.
+
+- Menu, prices and franchise formats: the official menu photo and franchise page on theburgercompany.co.
+- Founder and growth facts: ET HospitalityWorld, ET Retail, The Weekend Leader, DNA India, Hotelier India, Hospibuz.
+- Ratings, outlets and review quotes: public Zomato, Swiggy, Magicpin, District, Tripadvisor and Google pages. Quotes are lightly trimmed.
+- Outlet counts and some franchise figures conflict between sources and years. The site uses the brand's own numbers (100+ outlets, 40+ cities) and cites the rest. Re-verify before any real-world use.
+
+## Files
+
+```
+index.html  menu.html     pages (shared header, footer and overlays are duplicated by hand)
+styles.css                design system and all components
+menu-data.js              brand, categories, 72 items, add-ons, reviews, ratings
+site-data.js              outlets and franchise formats
+order-logic.js            pure cart, filter and validation logic (unit tested)
+fx.js                     motion layer
+app.js                    rendering, menu page, cart, customiser, checkout
+tests/                    node --test
 ```
 
-*Note: Checkout and franchise enquiry forms are local demos with no real payment or backend submission. Menu data reflects official The Burger Company prices (extra 5% GST applicable).*
+## Run and test
+
+```bash
+python3 -m http.server 8080          # then open http://localhost:8080
+node --test tests/*.test.mjs         # Node 22+, 13 tests
+```

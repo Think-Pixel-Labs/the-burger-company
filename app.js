@@ -2,8 +2,12 @@
   'use strict';
 
   const DATA = window.TBC_DATA;
+  const SITE = window.TBC_SITE || { outlets: [], franchise: [] };
   const LOGIC = window.TBC_LOGIC;
+  const noop = () => {};
+  const FX = window.TBC_FX || { observe: noop, bindPointerFx: noop, bindDrag: noop, fly: noop, reduce: false };
   const STORAGE_KEY = 'tbc_cart_v1';
+  const VIEW_KEY = 'tbc_menu_view';
 
   const FALLBACK_SVG =
     'data:image/svg+xml;utf8,' +
@@ -26,6 +30,7 @@
     diet: 'all',
     flag: 'all',
     query: '',
+    view: 'grid',
     diningMode: 'delivery',
     cart: loadCart(),
     modalItemId: null,
@@ -35,95 +40,106 @@
     modalAddOns: new Set(),
     lastFocusedEl: null,
     receiptOrder: null,
+    city: 'All',
+    frFormat: null,
   };
 
+  const $ = (id) => document.getElementById(id);
   const dom = {
-    header: document.getElementById('site-header'),
-    primaryNav: document.getElementById('primary-nav'),
-    navToggle: document.getElementById('nav-toggle'),
-    cartTrigger: document.getElementById('cart-trigger'),
-    headerCartCount: document.getElementById('header-cart-count'),
-    headerCartTotal: document.getElementById('header-cart-total'),
-    bestsellersGrid: document.getElementById('bestsellers-grid'),
-    categoryPreviewGrid: document.getElementById('category-preview-grid'),
-    menuCount: document.getElementById('menu-count'),
-    menuSearch: document.getElementById('menu-search'),
-    searchClear: document.getElementById('search-clear'),
-    dietFilters: document.getElementById('diet-filters'),
-    flagFilters: document.getElementById('flag-filters'),
-    categoryPills: document.getElementById('category-pills'),
-    menuGrid: document.getElementById('menu-grid'),
-    menuEmpty: document.getElementById('menu-empty'),
-    menuEmptyText: document.getElementById('menu-empty-text'),
-    resetFiltersBtn: document.getElementById('reset-filters-btn'),
-    statsStrip: document.getElementById('stats-strip'),
-    reviewsGrid: document.getElementById('reviews-grid'),
-    franchiseForm: document.getElementById('franchise-form'),
-    frName: document.getElementById('fr-name'),
-    frCity: document.getElementById('fr-city'),
-    frPhone: document.getElementById('fr-phone'),
-    frNameError: document.getElementById('fr-name-error'),
-    frCityError: document.getElementById('fr-city-error'),
-    frPhoneError: document.getElementById('fr-phone-error'),
-    franchiseSuccess: document.getElementById('franchise-success'),
-    mobileBagBar: document.getElementById('mobile-bag-bar'),
-    mobileBagCount: document.getElementById('mobile-bag-count'),
-    mobileBagTotal: document.getElementById('mobile-bag-total'),
-    mobileBagOpen: document.getElementById('mobile-bag-open'),
-    customizerOverlay: document.getElementById('customizer-overlay'),
-    customizerModal: document.getElementById('customizer-modal'),
-    customizerClose: document.getElementById('customizer-close'),
-    customizerImage: document.getElementById('customizer-image'),
-    customizerBadges: document.getElementById('customizer-badges'),
-    customizerTitle: document.getElementById('customizer-title'),
-    customizerDesc: document.getElementById('customizer-desc'),
-    variantGroup: document.getElementById('variant-group'),
-    variantOptions: document.getElementById('variant-options'),
-    mealGroup: document.getElementById('meal-group'),
-    mealCheckbox: document.getElementById('meal-checkbox'),
-    addonsGroup: document.getElementById('addons-group'),
-    addonOptions: document.getElementById('addon-options'),
-    customizerQtyDec: document.getElementById('customizer-qty-dec'),
-    customizerQty: document.getElementById('customizer-qty'),
-    customizerQtyInc: document.getElementById('customizer-qty-inc'),
-    customizerAddBtn: document.getElementById('customizer-add-btn'),
-    cartOverlay: document.getElementById('cart-overlay'),
-    cartDrawer: document.getElementById('cart-drawer'),
-    drawerTitle: document.getElementById('drawer-title'),
-    drawerSubtitle: document.getElementById('drawer-subtitle'),
-    cartClose: document.getElementById('cart-close'),
-    cartView: document.getElementById('cart-view'),
-    cartEmpty: document.getElementById('cart-empty'),
-    cartBrowseBtn: document.getElementById('cart-browse-btn'),
-    cartFilled: document.getElementById('cart-filled'),
-    diningModes: document.getElementById('dining-modes'),
-    cartLinesLabel: document.getElementById('cart-lines-label'),
-    clearCartBtn: document.getElementById('clear-cart-btn'),
-    cartItems: document.getElementById('cart-items'),
-    billSubtotal: document.getElementById('bill-subtotal'),
-    billGst: document.getElementById('bill-gst'),
-    billTotal: document.getElementById('bill-total'),
-    checkoutForm: document.getElementById('checkout-form'),
-    checkoutErrorSummary: document.getElementById('checkout-error-summary'),
-    coName: document.getElementById('co-name'),
-    coPhone: document.getElementById('co-phone'),
-    coAddressGroup: document.getElementById('co-address-group'),
-    coAddressLabel: document.getElementById('co-address-label'),
-    coAddress: document.getElementById('co-address'),
-    coNameError: document.getElementById('co-name-error'),
-    coPhoneError: document.getElementById('co-phone-error'),
-    coAddressError: document.getElementById('co-address-error'),
-    coPaymentError: document.getElementById('co-payment-error'),
-    placeOrderBtn: document.getElementById('place-order-btn'),
-    receiptView: document.getElementById('receipt-view'),
-    receiptOrderId: document.getElementById('receipt-order-id'),
-    receiptMeta: document.getElementById('receipt-meta'),
-    receiptCustomer: document.getElementById('receipt-customer'),
-    receiptItems: document.getElementById('receipt-items'),
-    receiptTotals: document.getElementById('receipt-totals'),
-    receiptPrintBtn: document.getElementById('receipt-print-btn'),
-    receiptNewBtn: document.getElementById('receipt-new-btn'),
-    toastRegion: document.getElementById('toast-region'),
+    header: $('site-header'),
+    primaryNav: $('primary-nav'),
+    navToggle: $('nav-toggle'),
+    cartTrigger: $('cart-trigger'),
+    headerCartCount: $('header-cart-count'),
+    headerCartTotal: $('header-cart-total'),
+    bestsellersGrid: $('bestsellers-grid'),
+    railPrev: $('rail-prev'),
+    railNext: $('rail-next'),
+    categoryPreviewGrid: $('category-preview-grid'),
+    menuCount: $('menu-count'),
+    menuSearch: $('menu-search'),
+    searchClear: $('search-clear'),
+    dietFilters: $('diet-filters'),
+    flagFilters: $('flag-filters'),
+    viewToggle: $('view-toggle'),
+    categoryPills: $('category-pills'),
+    menuSections: $('menu-sections'),
+    menuEmpty: $('menu-empty'),
+    menuEmptyText: $('menu-empty-text'),
+    resetFiltersBtn: $('reset-filters-btn'),
+    resetFiltersTop: $('reset-filters-btn-top'),
+    ratingRow: $('rating-row'),
+    reviewsGrid: $('reviews-grid'),
+    cityChips: $('city-chips'),
+    outletGrid: $('outlet-grid'),
+    frTabs: $('fr-tabs'),
+    frPanel: $('fr-panel'),
+    franchiseForm: $('franchise-form'),
+    frName: $('fr-name'),
+    frCity: $('fr-city'),
+    frPhone: $('fr-phone'),
+    frNameError: $('fr-name-error'),
+    frCityError: $('fr-city-error'),
+    frPhoneError: $('fr-phone-error'),
+    franchiseSuccess: $('franchise-success'),
+    mobileBagBar: $('mobile-bag-bar'),
+    mobileBagCount: $('mobile-bag-count'),
+    mobileBagTotal: $('mobile-bag-total'),
+    mobileBagOpen: $('mobile-bag-open'),
+    customizerOverlay: $('customizer-overlay'),
+    customizerModal: $('customizer-modal'),
+    customizerClose: $('customizer-close'),
+    customizerImage: $('customizer-image'),
+    customizerBadges: $('customizer-badges'),
+    customizerTitle: $('customizer-title'),
+    customizerDesc: $('customizer-desc'),
+    variantGroup: $('variant-group'),
+    variantOptions: $('variant-options'),
+    mealGroup: $('meal-group'),
+    mealCheckbox: $('meal-checkbox'),
+    addonsGroup: $('addons-group'),
+    addonOptions: $('addon-options'),
+    customizerQtyDec: $('customizer-qty-dec'),
+    customizerQty: $('customizer-qty'),
+    customizerQtyInc: $('customizer-qty-inc'),
+    customizerAddBtn: $('customizer-add-btn'),
+    cartOverlay: $('cart-overlay'),
+    cartDrawer: $('cart-drawer'),
+    drawerTitle: $('drawer-title'),
+    drawerSubtitle: $('drawer-subtitle'),
+    cartClose: $('cart-close'),
+    cartView: $('cart-view'),
+    cartEmpty: $('cart-empty'),
+    cartBrowseBtn: $('cart-browse-btn'),
+    cartFilled: $('cart-filled'),
+    diningModes: $('dining-modes'),
+    cartLinesLabel: $('cart-lines-label'),
+    clearCartBtn: $('clear-cart-btn'),
+    cartItems: $('cart-items'),
+    billSubtotal: $('bill-subtotal'),
+    billGst: $('bill-gst'),
+    billTotal: $('bill-total'),
+    checkoutForm: $('checkout-form'),
+    checkoutErrorSummary: $('checkout-error-summary'),
+    coName: $('co-name'),
+    coPhone: $('co-phone'),
+    coAddressGroup: $('co-address-group'),
+    coAddressLabel: $('co-address-label'),
+    coAddress: $('co-address'),
+    coNameError: $('co-name-error'),
+    coPhoneError: $('co-phone-error'),
+    coAddressError: $('co-address-error'),
+    coPaymentError: $('co-payment-error'),
+    placeOrderBtn: $('place-order-btn'),
+    receiptView: $('receipt-view'),
+    receiptOrderId: $('receipt-order-id'),
+    receiptMeta: $('receipt-meta'),
+    receiptCustomer: $('receipt-customer'),
+    receiptItems: $('receipt-items'),
+    receiptTotals: $('receipt-totals'),
+    receiptPrintBtn: $('receipt-print-btn'),
+    receiptNewBtn: $('receipt-new-btn'),
+    toastRegion: $('toast-region'),
   };
 
   /* ------------------------------------------------------------------------
@@ -150,7 +166,10 @@
     const img = document.createElement('img');
     img.src = src;
     img.alt = alt;
+    img.width = 640;
+    img.height = 640;
     img.loading = 'lazy';
+    img.decoding = 'async';
     img.addEventListener('error', function onErr() {
       img.removeEventListener('error', onErr);
       img.src = FALLBACK_SVG;
@@ -167,9 +186,7 @@
 
   function makeSpiceBadge(spice) {
     const badge = el('span', 'badge-spice');
-    for (let i = 0; i < spice; i += 1) {
-      badge.appendChild(svgUse('icon-flame', 'icon'));
-    }
+    for (let i = 0; i < Math.min(spice, 3); i += 1) badge.appendChild(svgUse('icon-flame', 'icon'));
     badge.appendChild(el('span', '', spice >= 3 ? 'Extreme' : 'Spicy'));
     return badge;
   }
@@ -193,15 +210,11 @@
   function showToast(message) {
     const toast = el('div', 'toast', message);
     dom.toastRegion.appendChild(toast);
-    window.setTimeout(() => {
-      toast.remove();
-    }, 2400);
+    window.setTimeout(() => toast.remove(), 2400);
   }
 
   function getItemTotalQty(itemId) {
-    return state.cart
-      .filter((row) => row.itemId === itemId)
-      .reduce((sum, row) => sum + row.qty, 0);
+    return state.cart.filter((row) => row.itemId === itemId).reduce((sum, row) => sum + row.qty, 0);
   }
 
   function getPlainCartLine(itemId) {
@@ -209,294 +222,10 @@
     return state.cart.find((row) => row.key === key) || null;
   }
 
-  /* ------------------------------------------------------------------------
-     Rendering: Static & Dynamic Sections
-     ------------------------------------------------------------------------ */
-  function renderBestsellers() {
-    dom.bestsellersGrid.replaceChildren();
-    const picks = DATA.items.filter((i) => i.bestseller);
-
-    for (const item of picks) {
-      const card = el('article', 'fav-card');
-
-      const media = el('div', 'fav-media');
-      media.addEventListener('click', () => openCustomizer(item.id, media));
-      media.appendChild(makeSafeImg(item.image, item.name));
-
-      const topBadges = el('div', 'fav-card-top');
-      topBadges.appendChild(makeDietMark(item.diet));
-      const rightBadges = el('div', 'card-flags-right');
-      if (item.isNew) rightBadges.appendChild(el('span', 'badge-new', 'New'));
-      if (item.spice > 0) rightBadges.appendChild(makeSpiceBadge(item.spice));
-      topBadges.appendChild(rightBadges);
-      media.appendChild(topBadges);
-      card.appendChild(media);
-
-      const title = el('h3', 'fav-title', item.name);
-      title.addEventListener('click', () => openCustomizer(item.id, title));
-      card.appendChild(title);
-      card.appendChild(el('p', 'fav-desc', item.description));
-
-      const footer = el('div', 'fav-footer');
-      footer.appendChild(el('span', 'price-tag', LOGIC.formatINR(item.price)));
-      const addBtn = el('button', 'btn btn-dark');
-      addBtn.type = 'button';
-      addBtn.appendChild(svgUse('icon-plus', 'icon icon-xs'));
-      addBtn.appendChild(el('span', '', 'Add'));
-      addBtn.setAttribute('aria-label', `Add ${item.name} to bag`);
-      addBtn.addEventListener('click', () => quickAdd(item.id));
-      footer.appendChild(addBtn);
-
-      card.appendChild(footer);
-      dom.bestsellersGrid.appendChild(card);
-    }
-  }
-
-  function readUrlFilters() {
-    if (!dom.menuGrid) return;
-    const params = new URLSearchParams(window.location.search);
-    const cat = params.get('category');
-    if (cat && (cat === 'all' || categoryById.has(cat))) {
-      state.category = cat;
-    }
-    const diet = params.get('diet');
-    if (diet === 'veg' || diet === 'non-veg' || diet === 'all') {
-      state.diet = diet;
-    }
-    const flag = params.get('flag');
-    if (flag === 'spicy' || flag === 'new' || flag === 'all') {
-      state.flag = flag;
-    }
-    const q = params.get('q');
-    if (q) {
-      state.query = q;
-    }
-  }
-
-  function syncFilterControlsUI() {
-    if (dom.menuSearch) {
-      dom.menuSearch.value = state.query;
-      if (dom.searchClear) dom.searchClear.hidden = state.query.length === 0;
-    }
-    if (dom.dietFilters) {
-      dom.dietFilters.querySelectorAll('.seg-btn').forEach((b) => {
-        const active = b.dataset.diet === state.diet;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-    }
-    if (dom.flagFilters) {
-      dom.flagFilters.querySelectorAll('.flag-btn').forEach((b) => {
-        const active = b.dataset.flag === state.flag;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', String(active));
-      });
-    }
-  }
-
-  function renderCategoryPreview() {
-    if (!dom.categoryPreviewGrid) return;
-    dom.categoryPreviewGrid.replaceChildren();
-    const featuredIds = [
-      'veg-burgers',
-      'non-veg-burgers',
-      'crunchos',
-      'meal-boxes',
-      'pizza',
-      'fried-chicken',
-      'injectors',
-      'desserts',
-    ];
-    for (const id of featuredIds) {
-      const cat = categoryById.get(id);
-      if (!cat) continue;
-      const catItems = DATA.items.filter((i) => i.categoryId === id);
-      const minPrice = Math.min(...catItems.map((i) => i.price));
-
-      const card = el('a', 'cat-preview-card');
-      card.href = `menu.html?category=${encodeURIComponent(cat.id)}`;
-
-      const media = el('div', 'cat-preview-media');
-      media.appendChild(makeSafeImg(cat.image, cat.label));
-      card.appendChild(media);
-
-      const copy = el('div', 'cat-preview-copy');
-      copy.appendChild(el('h3', 'cat-preview-title', cat.label));
-      copy.appendChild(el('p', 'cat-preview-meta', `${catItems.length} items • From ${LOGIC.formatINR(minPrice)}`));
-      card.appendChild(copy);
-
-      const arrow = el('span', 'cat-preview-arrow');
-      arrow.setAttribute('aria-hidden', 'true');
-      arrow.appendChild(svgUse('icon-arrow-right', 'icon icon-xs'));
-      card.appendChild(arrow);
-
-      dom.categoryPreviewGrid.appendChild(card);
-    }
-  }
-
-  function renderCategoryPills() {
-    if (!dom.categoryPills) return;
-    dom.categoryPills.replaceChildren();
-    const counts = { all: DATA.items.length };
-    for (const item of DATA.items) {
-      counts[item.categoryId] = (counts[item.categoryId] || 0) + 1;
-    }
-
-    const tabs = [{ id: 'all', label: 'All Items' }, ...DATA.categories];
-    for (const tab of tabs) {
-      const btn = el('button', `cat-pill${state.category === tab.id ? ' is-active' : ''}`);
-      btn.type = 'button';
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', String(state.category === tab.id));
-      btn.dataset.category = tab.id;
-      btn.appendChild(el('span', '', tab.label));
-      btn.appendChild(el('span', 'cat-pill-count', String(counts[tab.id] || 0)));
-      btn.addEventListener('click', () => {
-        state.category = tab.id;
-        renderCategoryPills();
-        renderMenuGrid();
-        const activeBtn = dom.categoryPills.querySelector('.cat-pill.is-active');
-        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
-          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-        }
-      });
-      dom.categoryPills.appendChild(btn);
-    }
-  }
-
-  function renderMenuGrid() {
-    if (!dom.menuGrid) return;
-    const filtered = LOGIC.filterMenuItems(DATA.items, {
-      category: state.category,
-      diet: state.diet,
-      flag: state.flag,
-      query: state.query,
-    });
-
-    if (dom.menuCount) {
-      dom.menuCount.textContent = `Showing ${filtered.length} of ${DATA.items.length} items`;
-    }
-    dom.menuGrid.replaceChildren();
-
-    if (filtered.length === 0) {
-      if (dom.menuEmpty) dom.menuEmpty.hidden = false;
-      if (dom.menuEmptyText) {
-        dom.menuEmptyText.textContent = state.query
-          ? `No items found matching "${state.query}". Try clearing your search or filters.`
-          : 'No items match the selected category and filter combination.';
-      }
-      return;
-    }
-
-    if (dom.menuEmpty) dom.menuEmpty.hidden = true;
-
-    for (const item of filtered) {
-      const resolved = LOGIC.resolveItemForDiet(item, state.diet);
-      const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
-      const canCustomize = hasVariants || item.mealEligible || item.allowsAddOns;
-      const cat = categoryById.get(item.categoryId);
-
-      const card = el('article', 'menu-card');
-
-      const media = el('div', 'menu-card-media');
-      media.addEventListener('click', () => openCustomizer(item.id, media));
-      media.appendChild(makeSafeImg(item.image, item.name));
-
-      const top = el('div', 'card-badges-top');
-      top.appendChild(makeDietMark(resolved.displayDiet));
-      const right = el('div', 'card-flags-right');
-      if (item.isNew) right.appendChild(el('span', 'badge-new', 'New'));
-      if (item.spice > 0) right.appendChild(makeSpiceBadge(item.spice));
-      top.appendChild(right);
-      media.appendChild(top);
-      card.appendChild(media);
-
-      const body = el('div', 'menu-card-body');
-      body.appendChild(el('span', 'menu-card-cat', cat ? cat.label : 'Menu'));
-
-      const title = el('h3', 'menu-card-title', item.name);
-      title.addEventListener('click', () => openCustomizer(item.id, title));
-      body.appendChild(title);
-
-      body.appendChild(el('p', 'menu-card-desc', item.description));
-
-      const hints = el('div', 'menu-card-hints');
-      if (hasVariants) {
-        const hasDietVariants = item.variants.some((v) => v.diet);
-        hints.appendChild(
-          el('span', 'hint-chip', hasDietVariants ? 'Veg / Non-Veg' : `${item.variants.length} sizes`)
-        );
-      }
-      if (item.mealEligible) {
-        hints.appendChild(el('span', 'hint-chip', `Meal +${LOGIC.formatINR(DATA.brand.mealUpgradePrice)}`));
-      }
-      const totalQty = getItemTotalQty(item.id);
-      if (totalQty > 0 && (hasVariants || !getPlainCartLine(item.id))) {
-        hints.appendChild(el('span', 'hint-chip hint-chip-bag', `${totalQty} in bag`));
-      }
-      if (hints.childNodes.length > 0) {
-        body.appendChild(hints);
-      }
-
-      const footer = el('div', 'menu-card-footer');
-      const priceBlock = el('div', 'price-block');
-      if (hasVariants && state.diet === 'all') {
-        priceBlock.appendChild(el('span', 'price-prefix', 'From'));
-      }
-      priceBlock.appendChild(el('span', 'price-tag', LOGIC.formatINR(resolved.displayPrice)));
-      footer.appendChild(priceBlock);
-
-      const actions = el('div', 'card-actions');
-      const plainLine = !hasVariants ? getPlainCartLine(item.id) : null;
-
-      if (hasVariants) {
-        const chooseBtn = el('button', 'btn-card-add');
-        chooseBtn.type = 'button';
-        chooseBtn.textContent = 'Choose';
-        chooseBtn.setAttribute('aria-label', `Choose options for ${item.name}`);
-        chooseBtn.addEventListener('click', () => openCustomizer(item.id, chooseBtn));
-        actions.appendChild(chooseBtn);
-      } else if (plainLine) {
-        const stepper = makeQtyStepper(plainLine.qty, {
-          label: item.name,
-          onDec: () => setLineQty(plainLine.key, plainLine.qty - 1),
-          onInc: () => setLineQty(plainLine.key, plainLine.qty + 1),
-        });
-        actions.appendChild(stepper);
-        if (canCustomize) {
-          const customBtn = el('button', 'btn-card-custom');
-          customBtn.type = 'button';
-          customBtn.title = 'Customize meal & dips';
-          customBtn.setAttribute('aria-label', `Customize ${item.name}`);
-          customBtn.appendChild(svgUse('icon-sliders', 'icon icon-xs'));
-          customBtn.addEventListener('click', () => openCustomizer(item.id, customBtn));
-          actions.appendChild(customBtn);
-        }
-      } else {
-        const addBtn = el('button', 'btn-card-add');
-        addBtn.type = 'button';
-        addBtn.appendChild(svgUse('icon-plus', 'icon icon-xs'));
-        addBtn.appendChild(el('span', '', 'Add'));
-        addBtn.setAttribute('aria-label', `Add ${item.name} to bag`);
-        addBtn.addEventListener('click', () => quickAdd(item.id));
-        actions.appendChild(addBtn);
-
-        if (canCustomize) {
-          const customBtn = el('button', 'btn-card-custom');
-          customBtn.type = 'button';
-          customBtn.title = 'Customize meal & dips';
-          customBtn.setAttribute('aria-label', `Customize ${item.name}`);
-          customBtn.appendChild(svgUse('icon-sliders', 'icon icon-xs'));
-          customBtn.addEventListener('click', () => openCustomizer(item.id, customBtn));
-          actions.appendChild(customBtn);
-        }
-      }
-
-      footer.appendChild(actions);
-      body.appendChild(footer);
-      card.appendChild(body);
-      dom.menuGrid.appendChild(card);
-    }
+  function flyTarget() {
+    const bar = dom.mobileBagBar && !dom.mobileBagBar.hidden && getComputedStyle(dom.mobileBagBar).display !== 'none' ? dom.mobileBagBar : null;
+    const trig = dom.cartTrigger && dom.cartTrigger.offsetParent !== null ? dom.cartTrigger : null;
+    return window.innerWidth <= 900 && bar ? bar : trig || bar;
   }
 
   function makeQtyStepper(qty, { label, onDec, onInc, small = true }) {
@@ -506,99 +235,433 @@
     dec.setAttribute('aria-label', `Decrease quantity of ${label}`);
     dec.appendChild(svgUse('icon-minus', 'icon icon-xs'));
     dec.addEventListener('click', onDec);
-
     const val = el('span', '', String(qty));
     val.setAttribute('aria-live', 'polite');
-
     const inc = el('button');
     inc.type = 'button';
     inc.setAttribute('aria-label', `Increase quantity of ${label}`);
     inc.appendChild(svgUse('icon-plus', 'icon icon-xs'));
     inc.addEventListener('click', onInc);
-
     wrap.append(dec, val, inc);
     return wrap;
   }
 
-  function renderStats() {
-    if (!dom.statsStrip) return;
-    dom.statsStrip.replaceChildren();
-    for (const stat of DATA.brand.stats) {
-      const box = el('div', 'stat-item');
-      const num = el('div', 'stat-value', `${stat.value}${stat.suffix}`);
-      num.dataset.target = String(stat.value);
-      num.dataset.suffix = stat.suffix;
-      box.appendChild(num);
-      box.appendChild(el('div', 'stat-label', stat.label));
-      dom.statsStrip.appendChild(box);
+  /* ------------------------------------------------------------------------
+     Dish card (shared by home rail + menu page)
+     ------------------------------------------------------------------------ */
+  const TINTS = ['#fff0b8', '#ffe3d6', '#e6f4d9', '#e1eefc', '#f6e6ff', '#ffe9c2'];
+
+  function buildControl(item) {
+    const wrap = el('div', 'dish-ctl');
+    const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+    const line = !hasVariants ? getPlainCartLine(item.id) : null;
+    if (line) {
+      wrap.appendChild(
+        makeQtyStepper(line.qty, {
+          label: item.name,
+          onDec: () => setLineQty(line.key, line.qty - 1),
+          onInc: () => setLineQty(line.key, line.qty + 1),
+        })
+      );
+    } else {
+      const btn = el('button', 'add-btn');
+      btn.type = 'button';
+      btn.appendChild(svgUse('icon-plus', 'icon icon-xs'));
+      btn.appendChild(el('span', '', hasVariants ? 'Choose' : 'Add'));
+      btn.setAttribute('aria-label', hasVariants ? `Choose options for ${item.name}` : `Add ${item.name} to bag`);
+      btn.addEventListener('click', () => (hasVariants ? openCustomizer(item.id, btn) : quickAdd(item.id, btn)));
+      wrap.appendChild(btn);
     }
+    return wrap;
   }
 
-  function setupStatsCountUp() {
-    if (!dom.statsStrip) return;
-    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) return;
+  function renderDish(item, index = 0, { tilt = false } = {}) {
+    const resolved = LOGIC.resolveItemForDiet(item, state.diet);
+    const hasVariants = Array.isArray(item.variants) && item.variants.length > 0;
+    const card = el('article', 'dish');
+    card.dataset.id = item.id;
+    card.style.setProperty('--i', String(index % 12));
+    card.style.setProperty('--tint', TINTS[(DATA.categories.findIndex((c) => c.id === item.categoryId) + 6) % TINTS.length]);
+    if (tilt) card.setAttribute('data-tilt', '4');
 
-    let animated = false;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (animated || !entries.some((e) => e.isIntersecting)) return;
-        animated = true;
-        observer.disconnect();
+    const media = el('div', 'dish-media');
+    media.setAttribute('role', 'button');
+    media.tabIndex = 0;
+    media.setAttribute('aria-label', `Customise ${item.name}`);
+    media.addEventListener('click', () => openCustomizer(item.id, media));
+    media.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openCustomizer(item.id, media); }
+    });
+    media.appendChild(makeSafeImg(item.image, item.name));
+    const flags = el('div', 'dish-flags');
+    flags.appendChild(makeDietMark(resolved.displayDiet));
+    const right = el('div', 'dish-flags-r');
+    if (item.bestseller && !tilt) right.appendChild(el('span', 'badge-best', 'Fave'));
+    if (item.isNew) right.appendChild(el('span', 'badge-new', 'New'));
+    if (item.spice > 0) right.appendChild(makeSpiceBadge(item.spice));
+    flags.appendChild(right);
+    media.appendChild(flags);
+    card.appendChild(media);
 
-        const nodes = dom.statsStrip.querySelectorAll('.stat-value');
-        nodes.forEach((node) => {
-          const target = Number(node.dataset.target);
-          const suffix = node.dataset.suffix || '';
-          const duration = 900;
-          const start = performance.now();
-          const tick = (now) => {
-            const p = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - p, 3);
-            node.textContent = `${Math.round(eased * target)}${suffix}`;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        });
-      },
-      { threshold: 0.35 }
-    );
-    observer.observe(dom.statsStrip);
+    const body = el('div', 'dish-body');
+    body.appendChild(el('h3', 'dish-title', item.name));
+    body.lastChild.addEventListener('click', () => openCustomizer(item.id, body.lastChild));
+    body.appendChild(el('p', 'dish-desc', item.description));
+    const hints = [];
+    if (hasVariants) hints.push(item.variants.some((v) => v.diet) ? 'Veg or Non-Veg' : `${item.variants.length} sizes`);
+    if (item.mealEligible) hints.push(`Meal +${LOGIC.formatINR(DATA.brand.mealUpgradePrice)}`);
+    if (hints.length) body.appendChild(el('p', 'var-note', hints.join(' · ')));
+
+    const foot = el('div', 'dish-foot');
+    const price = el('div', 'price');
+    if (hasVariants && state.diet === 'all') price.appendChild(el('small', '', 'From'));
+    price.appendChild(document.createTextNode(LOGIC.formatINR(resolved.displayPrice)));
+    foot.append(price, buildControl(item));
+    body.appendChild(foot);
+    card.appendChild(body);
+    syncCardBagState(card);
+    return card;
   }
 
-  function renderReviews() {
-    dom.reviewsGrid.replaceChildren();
-    for (const rev of DATA.brand.reviews) {
-      const card = el('article', 'review-card');
-      const stars = el('div', 'review-stars');
-      stars.setAttribute('aria-label', '5 out of 5 stars');
-      for (let i = 0; i < 5; i += 1) {
-        stars.appendChild(svgUse('icon-star', 'icon icon-xs'));
-      }
-      card.appendChild(stars);
-      card.appendChild(el('p', 'review-quote', `“${rev.quote}”`));
-      const meta = el('div', 'review-author');
-      meta.appendChild(el('strong', '', rev.author));
-      meta.appendChild(el('span', '', rev.tag));
-      card.appendChild(meta);
-      dom.reviewsGrid.appendChild(card);
-    }
+  function syncCardBagState(card) {
+    const id = card.dataset.id;
+    const qty = getItemTotalQty(id);
+    card.classList.toggle('in-cart', qty > 0);
+    const media = card.querySelector('.dish-media');
+    let pip = media.querySelector('.cart-pip');
+    if (qty > 0) {
+      if (!pip) { pip = el('span', 'cart-pip'); media.appendChild(pip); }
+      pip.textContent = `${qty} in bag`;
+    } else if (pip) pip.remove();
+  }
+
+  function refreshDishControls() {
+    document.querySelectorAll('.dish[data-id]').forEach((card) => {
+      const item = itemById.get(card.dataset.id);
+      if (!item) return;
+      const old = card.querySelector('.dish-ctl');
+      if (old) old.replaceWith(buildControl(item));
+      syncCardBagState(card);
+    });
   }
 
   /* ------------------------------------------------------------------------
-     Cart State & UI Sync
+     Home sections
      ------------------------------------------------------------------------ */
-  function quickAdd(itemId) {
+  function renderBestsellers() {
+    dom.bestsellersGrid.replaceChildren();
+    DATA.items.filter((i) => i.bestseller).forEach((item, i) => {
+      const card = renderDish(item, i, { tilt: true });
+      card.setAttribute('data-reveal', '');
+      card.style.setProperty('--d', String(i % 4));
+      dom.bestsellersGrid.appendChild(card);
+    });
+    FX.bindDrag(dom.bestsellersGrid);
+    FX.observe(dom.bestsellersGrid);
+    FX.bindPointerFx(dom.bestsellersGrid);
+
+    const step = () => Math.min(dom.bestsellersGrid.clientWidth * 0.8, 640);
+    const sync = () => {
+      const g = dom.bestsellersGrid;
+      dom.railPrev.disabled = g.scrollLeft < 8;
+      dom.railNext.disabled = g.scrollLeft + g.clientWidth >= g.scrollWidth - 8;
+    };
+    dom.railPrev.addEventListener('click', () => dom.bestsellersGrid.scrollBy({ left: -step(), behavior: 'smooth' }));
+    dom.railNext.addEventListener('click', () => dom.bestsellersGrid.scrollBy({ left: step(), behavior: 'smooth' }));
+    dom.bestsellersGrid.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+
+  function renderCategoryPreview() {
+    dom.categoryPreviewGrid.replaceChildren();
+    DATA.categories.forEach((cat, k) => {
+      const catItems = DATA.items.filter((i) => i.categoryId === cat.id);
+      const minPrice = Math.min(...catItems.map((i) => i.price));
+      const tile = el('a', 'cat-tile');
+      tile.href = `menu.html?category=${encodeURIComponent(cat.id)}`;
+      tile.setAttribute('data-reveal', '');
+      tile.style.setProperty('--d', String(k % 6));
+      tile.appendChild(makeSafeImg(cat.image, ''));
+      const go = el('span', 'cat-go');
+      go.setAttribute('aria-hidden', 'true');
+      go.appendChild(svgUse('icon-arrow-up-right', 'icon icon-xs'));
+      tile.appendChild(go);
+      tile.appendChild(el('h3', 'display', cat.label));
+      tile.appendChild(el('p', '', `${catItems.length} ${catItems.length === 1 ? 'dish' : 'dishes'} · from ${LOGIC.formatINR(minPrice)}`));
+      dom.categoryPreviewGrid.appendChild(tile);
+    });
+    FX.observe(dom.categoryPreviewGrid);
+  }
+
+  function renderRatings() {
+    if (!dom.ratingRow) return;
+    dom.ratingRow.replaceChildren();
+    for (const r of DATA.brand.ratings) {
+      const pill = el('div', 'rating-pill');
+      pill.appendChild(el('span', 'score', r.score.toFixed(1)));
+      const copy = el('div');
+      copy.appendChild(el('strong', '', r.platform));
+      copy.appendChild(el('small', '', `${r.outlet} · ${r.count.toLocaleString('en-IN')} reviews`));
+      pill.appendChild(copy);
+      dom.ratingRow.appendChild(pill);
+    }
+  }
+
+  function renderReviews() {
+    if (!dom.reviewsGrid) return;
+    dom.reviewsGrid.replaceChildren();
+    for (let pass = 0; pass < 2; pass += 1) {
+      for (const r of DATA.brand.reviews) {
+        const card = el('figure', 'review-card');
+        if (pass === 1) { card.setAttribute('aria-hidden', 'true'); }
+        card.appendChild(el('blockquote', '', r.quote));
+        const meta = el('figcaption', 'review-meta');
+        meta.appendChild(el('span', 'avatar', r.author.charAt(0).toUpperCase()));
+        const who = el('div');
+        who.appendChild(el('strong', '', r.author));
+        who.appendChild(el('small', '', r.outlet));
+        meta.appendChild(who);
+        meta.appendChild(el('span', 'src-tag', r.source));
+        card.appendChild(meta);
+        dom.reviewsGrid.appendChild(card);
+      }
+    }
+  }
+
+  function renderOutlets() {
+    if (!dom.outletGrid) return;
+    const cities = ['All', ...new Set(SITE.outlets.map((o) => o.city))];
+    dom.cityChips.replaceChildren();
+    for (const c of cities) {
+      const b = el('button', 'city-chip', c);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.city === c));
+      b.addEventListener('click', () => { state.city = c; renderOutlets(); });
+      dom.cityChips.appendChild(b);
+    }
+    dom.outletGrid.replaceChildren();
+    SITE.outlets.filter((o) => state.city === 'All' || o.city === state.city).forEach((o, i) => {
+      const card = el('article', 'outlet');
+      card.style.animationDelay = `${i * 40}ms`;
+      card.appendChild(el('span', 'city', o.city));
+      card.appendChild(el('h3', 'display', o.area));
+      card.appendChild(el('address', '', o.address + (o.note ? ` · ${o.note}` : '')));
+      const foot = el('footer');
+      if (o.rating) {
+        const rate = el('span', 'rate');
+        rate.appendChild(svgUse('icon-star', 'icon'));
+        rate.appendChild(document.createTextNode(`${o.rating.toFixed(1)}`));
+        const sub = el('span', '', ` · ${o.ratingSrc}`);
+        sub.style.cssText = 'font-weight:500;color:var(--muted);font-size:.8rem';
+        rate.appendChild(sub);
+        foot.appendChild(rate);
+      } else foot.appendChild(el('span', '', ''));
+      const a = el('a');
+      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+      a.appendChild(document.createTextNode(`On ${o.via}`));
+      a.appendChild(svgUse('icon-arrow-up-right', 'icon icon-xs'));
+      foot.appendChild(a);
+      card.appendChild(foot);
+      dom.outletGrid.appendChild(card);
+    });
+  }
+
+  function renderFranchise() {
+    if (!dom.frTabs) return;
+    if (!state.frFormat) state.frFormat = SITE.franchise[0].id;
+    dom.frTabs.replaceChildren();
+    SITE.franchise.forEach((f) => {
+      const t = el('button', 'fr-tab', f.label);
+      t.type = 'button';
+      t.setAttribute('role', 'tab');
+      t.id = `fr-tab-${f.id}`;
+      t.setAttribute('aria-selected', String(f.id === state.frFormat));
+      t.setAttribute('aria-controls', 'fr-panel');
+      t.addEventListener('click', () => { state.frFormat = f.id; renderFranchise(); });
+      t.addEventListener('keydown', (e) => {
+        const idx = SITE.franchise.findIndex((x) => x.id === state.frFormat);
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = SITE.franchise[(idx + (e.key === 'ArrowRight' ? 1 : SITE.franchise.length - 1)) % SITE.franchise.length];
+          state.frFormat = next.id; renderFranchise(); $(`fr-tab-${next.id}`).focus();
+        }
+      });
+      dom.frTabs.appendChild(t);
+    });
+    const f = SITE.franchise.find((x) => x.id === state.frFormat);
+    dom.frPanel.setAttribute('aria-labelledby', `fr-tab-${f.id}`);
+    dom.frPanel.replaceChildren();
+    dom.frPanel.appendChild(el('h3', 'display', f.tag));
+    dom.frPanel.appendChild(el('p', '', f.blurb));
+    const grid = el('div', 'fr-stats');
+    for (const [k, v] of f.stats) {
+      const s = el('div', 'fr-stat');
+      s.appendChild(el('small', '', k));
+      s.appendChild(el('b', '', v));
+      grid.appendChild(s);
+    }
+    dom.frPanel.appendChild(grid);
+    const src = el('p', 'fine');
+    src.appendChild(document.createTextNode('Source: '));
+    const a = el('a', '', f.src);
+    a.href = f.srcUrl; a.target = '_blank'; a.rel = 'noopener';
+    a.style.cssText = 'text-decoration:underline;text-underline-offset:3px';
+    src.appendChild(a);
+    dom.frPanel.appendChild(src);
+  }
+
+  /* ------------------------------------------------------------------------
+     Menu page
+     ------------------------------------------------------------------------ */
+  function readUrlFilters() {
+    if (!dom.menuSections) return;
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category');
+    if (cat && categoryById.has(cat)) state.category = cat;
+    const diet = params.get('diet');
+    if (diet === 'veg' || diet === 'non-veg') state.diet = diet;
+    const flag = params.get('flag');
+    if (flag === 'spicy' || flag === 'new') state.flag = flag;
+    const q = params.get('q');
+    if (q) state.query = q.slice(0, 60);
+    try { state.view = localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid'; } catch { /* ignore */ }
+  }
+
+  function syncFilterControlsUI() {
+    if (dom.menuSearch) {
+      dom.menuSearch.value = state.query;
+      if (dom.searchClear) dom.searchClear.hidden = state.query.length === 0;
+    }
+    if (dom.dietFilters) dom.dietFilters.querySelectorAll('.seg-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.diet === state.diet)));
+    if (dom.flagFilters) dom.flagFilters.querySelectorAll('.flag-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flag === state.flag)));
+    if (dom.viewToggle) dom.viewToggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+  }
+
+  function filtersActive() { return state.diet !== 'all' || state.flag !== 'all' || state.query.trim() !== ''; }
+
+  function renderCategoryPills() {
+    if (!dom.categoryPills) return;
+    dom.categoryPills.replaceChildren();
+    for (const cat of DATA.categories) {
+      const count = DATA.items.filter((i) => i.categoryId === cat.id).length;
+      const btn = el('button', 'cat-pill');
+      btn.type = 'button';
+      btn.dataset.category = cat.id;
+      btn.appendChild(makeSafeImg(cat.image, ''));
+      btn.appendChild(document.createTextNode(cat.label + ' '));
+      btn.appendChild(el('small', '', String(count)));
+      btn.addEventListener('click', () => scrollToCategory(cat.id));
+      dom.categoryPills.appendChild(btn);
+    }
+  }
+
+  function setActivePill(id) {
+    if (!dom.categoryPills || state.activePill === id) return;
+    state.activePill = id;
+    dom.categoryPills.querySelectorAll('.cat-pill').forEach((p) => {
+      const on = p.dataset.category === id;
+      if (on) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current');
+      if (on) {
+        const rail = dom.categoryPills;
+        rail.scrollTo({ left: p.offsetLeft - rail.clientWidth / 2 + p.offsetWidth / 2, behavior: FX.reduce ? 'auto' : 'smooth' });
+      }
+    });
+  }
+
+  function scrollToCategory(id) {
+    const target = document.getElementById(`cat-${id}`);
+    if (!target) return;
+    target.scrollIntoView({ behavior: FX.reduce ? 'auto' : 'smooth', block: 'start' });
+    setActivePill(id);
+    history.replaceState(null, '', `?category=${encodeURIComponent(id)}`);
+  }
+
+  let spy = null;
+  function bindScrollSpy() {
+    if (spy) spy.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    const offset = (dom.header ? dom.header.offsetHeight : 68) + 170;
+    spy = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis[0]) setActivePill(vis[0].target.dataset.cat);
+    }, { rootMargin: `-${offset}px 0px -55% 0px`, threshold: 0 });
+    document.querySelectorAll('.msec').forEach((s) => spy.observe(s));
+  }
+
+  function renderMenu() {
+    if (!dom.menuSections) return;
+    const filtered = LOGIC.filterMenuItems(DATA.items, { category: 'all', diet: state.diet, flag: state.flag, query: state.query });
+    const byCat = new Map();
+    for (const it of filtered) {
+      if (!byCat.has(it.categoryId)) byCat.set(it.categoryId, []);
+      byCat.get(it.categoryId).push(it);
+    }
+
+    dom.menuSections.replaceChildren();
+    let n = 0;
+    for (const cat of DATA.categories) {
+      const list = byCat.get(cat.id);
+      if (!list) continue;
+      const sec = el('section', 'msec');
+      sec.id = `cat-${cat.id}`;
+      sec.dataset.cat = cat.id;
+      sec.setAttribute('aria-labelledby', `h-${cat.id}`);
+      const head = el('header', 'msec-head');
+      head.appendChild(makeSafeImg(cat.image, ''));
+      const t = el('div');
+      const h = el('h2', 'display', cat.label);
+      h.id = `h-${cat.id}`;
+      t.appendChild(h);
+      t.appendChild(el('p', '', `${list.length} ${list.length === 1 ? 'dish' : 'dishes'} · from ${LOGIC.formatINR(Math.min(...list.map((i) => i.price)))}`));
+      head.append(t, el('span', 'msec-line'));
+      sec.appendChild(head);
+      const grid = el('div', `mgrid${state.view === 'list' ? ' is-list' : ''}`);
+      list.forEach((item, i) => { grid.appendChild(renderDish(item, i)); n += 1; });
+      sec.appendChild(grid);
+      dom.menuSections.appendChild(sec);
+    }
+
+    if (dom.menuCount) {
+      dom.menuCount.replaceChildren(document.createTextNode('Showing '), el('b', '', filtered.length), document.createTextNode(` of ${DATA.items.length} dishes`));
+    }
+    if (dom.resetFiltersTop) dom.resetFiltersTop.hidden = !filtersActive();
+    const empty = filtered.length === 0;
+    dom.menuEmpty.hidden = !empty;
+    if (empty) {
+      dom.menuEmptyText.textContent = state.query
+        ? `No dishes found for “${state.query}”. Try another word or clear the filters.`
+        : 'No dishes match this combination of filters.';
+    }
+    if (dom.categoryPills) {
+      dom.categoryPills.querySelectorAll('.cat-pill').forEach((p) => { p.hidden = !byCat.has(p.dataset.category); });
+      state.activePill = null;
+      const first = [...byCat.keys()][0];
+      if (first) setActivePill(first);
+    }
+    bindScrollSpy();
+  }
+
+  function resetFilters() {
+    state.diet = 'all'; state.flag = 'all'; state.query = '';
+    syncFilterControlsUI();
+    renderMenu();
+  }
+
+  function quickAdd(itemId, srcEl) {
     const item = itemById.get(itemId);
     if (!item) return;
     if (Array.isArray(item.variants) && item.variants.length > 0) {
-      openCustomizer(itemId, document.activeElement);
+      openCustomizer(itemId, srcEl || document.activeElement);
       return;
     }
+    const card = srcEl && srcEl.closest ? srcEl.closest('.dish, .spot-chip, .spot-stage') : null;
+    const pic = card ? card.querySelector('img') : null;
     state.cart = LOGIC.upsertCartItem(state.cart, { itemId, qty: 1 }, DATA);
     saveCart();
     renderCartAndCounts();
-    renderMenuGrid();
+    refreshDishControls();
+    FX.fly(pic, flyTarget());
     showToast(`Added ${item.name} to bag`);
   }
 
@@ -606,7 +669,7 @@
     state.cart = LOGIC.updateCartQuantity(state.cart, key, nextQty, DATA.brand.maxLineQty);
     saveCart();
     renderCartAndCounts();
-    renderMenuGrid();
+    refreshDishControls();
   }
 
   function renderCartAndCounts() {
@@ -615,6 +678,7 @@
     dom.headerCartTotal.textContent = LOGIC.formatINR(totals.subtotal);
 
     dom.mobileBagBar.hidden = totals.itemCount === 0;
+    document.body.classList.toggle('has-bag', totals.itemCount > 0);
     dom.mobileBagCount.textContent = `${totals.itemCount} ${totals.itemCount === 1 ? 'item' : 'items'}`;
     dom.mobileBagTotal.textContent = `${LOGIC.formatINR(totals.grandTotal)} incl. GST`;
 
@@ -703,7 +767,7 @@
     const resolved = LOGIC.resolveItemForDiet(item, state.diet);
     state.modalVariantId = resolved.activeVariant ? resolved.activeVariant.id : null;
 
-    dom.customizerImage.src = item.image;
+    dom.customizerImage.src = (resolved.activeVariant && resolved.activeVariant.image) || item.image;
     dom.customizerImage.alt = item.name;
     dom.customizerImage.onerror = function onErr() {
       dom.customizerImage.onerror = null;
@@ -732,6 +796,7 @@
         input.checked = variant.id === state.modalVariantId;
         input.addEventListener('change', () => {
           state.modalVariantId = variant.id;
+          dom.customizerImage.src = variant.image || item.image;
           updateCustomizerTotal();
         });
         const copy = el('span', 'opt-card-copy');
@@ -820,7 +885,8 @@
     );
     saveCart();
     renderCartAndCounts();
-    renderMenuGrid();
+    refreshDishControls();
+    FX.fly(dom.customizerImage, flyTarget());
     closeCustomizer();
     showToast(`Added ${item.name} to bag`);
   }
@@ -996,9 +1062,6 @@
     dom.receiptTotals.append(rSub, rGst, rTot);
   }
 
-  /* ------------------------------------------------------------------------
-     Franchise Demo Form
-     ------------------------------------------------------------------------ */
   function handleFranchiseSubmit(event) {
     event.preventDefault();
     [dom.frName, dom.frCity, dom.frPhone].forEach((input) => input.removeAttribute('aria-invalid'));
@@ -1039,25 +1102,37 @@
   /* ------------------------------------------------------------------------
      Event Listeners
      ------------------------------------------------------------------------ */
+  function closeNav() {
+    if (!dom.primaryNav.classList.contains('is-open')) return;
+    dom.primaryNav.classList.remove('is-open');
+    dom.navToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('overlay-open');
+    dom.navToggle.querySelector('use').setAttribute('href', '#icon-menu');
+  }
+
   function bindEvents() {
     // Mobile nav
     dom.navToggle.addEventListener('click', () => {
+      if (!dom.primaryNav.classList.contains('is-open') && dom.header) {
+        dom.primaryNav.style.setProperty('--nav-top', `${Math.max(0, dom.header.getBoundingClientRect().bottom)}px`);
+      }
       const open = dom.primaryNav.classList.toggle('is-open');
       dom.navToggle.setAttribute('aria-expanded', String(open));
+      document.body.classList.toggle('overlay-open', open);
+      dom.navToggle.querySelector('use').setAttribute('href', open ? '#icon-close' : '#icon-menu');
+      if (open && dom.header) dom.header.classList.remove('is-hidden');
     });
-    dom.primaryNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        dom.primaryNav.classList.remove('is-open');
-        dom.navToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
+    dom.primaryNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
+    window.matchMedia('(min-width: 901px)').addEventListener('change', closeNav);
 
-    // Search
+    // Menu controls
     if (dom.menuSearch) {
+      let t = 0;
       dom.menuSearch.addEventListener('input', () => {
         state.query = dom.menuSearch.value;
         if (dom.searchClear) dom.searchClear.hidden = state.query.length === 0;
-        renderMenuGrid();
+        clearTimeout(t);
+        t = setTimeout(renderMenu, 90);
       });
     }
     if (dom.searchClear) {
@@ -1065,93 +1140,71 @@
         state.query = '';
         dom.menuSearch.value = '';
         dom.searchClear.hidden = true;
-        renderMenuGrid();
+        renderMenu();
         dom.menuSearch.focus();
       });
     }
-
-    // Diet filter
     if (dom.dietFilters) {
-      dom.dietFilters.querySelectorAll('.seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.diet = btn.dataset.diet;
-          syncFilterControlsUI();
-          renderMenuGrid();
-        });
-      });
-    }
-
-    // Flag filters (toggleable single flag or none)
-    if (dom.flagFilters) {
-      dom.flagFilters.querySelectorAll('.flag-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const next = btn.dataset.flag;
-          state.flag = state.flag === next ? 'all' : next;
-          syncFilterControlsUI();
-          renderMenuGrid();
-        });
-      });
-    }
-
-    // Reset filters
-    if (dom.resetFiltersBtn) {
-      dom.resetFiltersBtn.addEventListener('click', () => {
-        state.category = 'all';
-        state.diet = 'all';
-        state.flag = 'all';
-        state.query = '';
+      dom.dietFilters.querySelectorAll('.seg-btn').forEach((btn) => btn.addEventListener('click', () => {
+        state.diet = btn.dataset.diet;
         syncFilterControlsUI();
-        renderCategoryPills();
-        renderMenuGrid();
-      });
+        renderMenu();
+      }));
     }
+    if (dom.flagFilters) {
+      dom.flagFilters.querySelectorAll('.flag-btn').forEach((btn) => btn.addEventListener('click', () => {
+        state.flag = state.flag === btn.dataset.flag ? 'all' : btn.dataset.flag;
+        syncFilterControlsUI();
+        renderMenu();
+      }));
+    }
+    if (dom.viewToggle) {
+      dom.viewToggle.querySelectorAll('button').forEach((btn) => btn.addEventListener('click', () => {
+        state.view = btn.dataset.view;
+        try { localStorage.setItem(VIEW_KEY, state.view); } catch { /* ignore */ }
+        syncFilterControlsUI();
+        document.querySelectorAll('.mgrid').forEach((g) => g.classList.toggle('is-list', state.view === 'list'));
+      }));
+    }
+    if (dom.resetFiltersBtn) dom.resetFiltersBtn.addEventListener('click', resetFilters);
+    if (dom.resetFiltersTop) dom.resetFiltersTop.addEventListener('click', resetFilters);
+
+    // Spotlight sections on home: open / quick-add by data attribute
+    document.addEventListener('click', (e) => {
+      const add = e.target.closest('[data-quick-add]');
+      if (add) { quickAdd(add.dataset.quickAdd, add); return; }
+      const open = e.target.closest('[data-open-item]');
+      if (open) openCustomizer(open.dataset.openItem, open);
+    });
 
     // Customizer modal
     dom.customizerClose.addEventListener('click', closeCustomizer);
-    dom.customizerOverlay.addEventListener('click', (e) => {
-      if (e.target === dom.customizerOverlay) closeCustomizer();
-    });
-    dom.mealCheckbox.addEventListener('change', () => {
-      state.modalMeal = dom.mealCheckbox.checked;
-      updateCustomizerTotal();
-    });
-    dom.customizerQtyDec.addEventListener('click', () => {
-      state.modalQty = Math.max(1, state.modalQty - 1);
-      updateCustomizerTotal();
-    });
-    dom.customizerQtyInc.addEventListener('click', () => {
-      state.modalQty = Math.min(DATA.brand.maxLineQty, state.modalQty + 1);
-      updateCustomizerTotal();
-    });
+    dom.customizerOverlay.addEventListener('click', (e) => { if (e.target === dom.customizerOverlay) closeCustomizer(); });
+    dom.mealCheckbox.addEventListener('change', () => { state.modalMeal = dom.mealCheckbox.checked; updateCustomizerTotal(); });
+    dom.customizerQtyDec.addEventListener('click', () => { state.modalQty = Math.max(1, state.modalQty - 1); updateCustomizerTotal(); });
+    dom.customizerQtyInc.addEventListener('click', () => { state.modalQty = Math.min(DATA.brand.maxLineQty, state.modalQty + 1); updateCustomizerTotal(); });
     dom.customizerAddBtn.addEventListener('click', commitCustomizer);
 
     // Cart drawer
     dom.cartTrigger.addEventListener('click', () => openCartDrawer(dom.cartTrigger));
     dom.mobileBagOpen.addEventListener('click', () => openCartDrawer(dom.mobileBagOpen));
     dom.cartClose.addEventListener('click', closeCartDrawer);
-    dom.cartOverlay.addEventListener('click', (e) => {
-      if (e.target === dom.cartOverlay) closeCartDrawer();
-    });
+    dom.cartOverlay.addEventListener('click', (e) => { if (e.target === dom.cartOverlay) closeCartDrawer(); });
     dom.cartBrowseBtn.addEventListener('click', () => {
       closeCartDrawer();
-      const menuEl = document.getElementById('menu');
-      if (menuEl) {
-        menuEl.scrollIntoView({ behavior: 'smooth' });
-      } else {
-        window.location.href = 'menu.html';
-      }
+      const body = document.getElementById('menu-body');
+      if (body) body.scrollIntoView({ behavior: FX.reduce ? 'auto' : 'smooth' });
+      else window.location.href = 'menu.html';
     });
-    dom.diningModes.querySelectorAll('.mode-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.diningMode = btn.dataset.mode;
-        syncDiningModeUI();
-      });
-    });
+    dom.diningModes.querySelectorAll('.mode-btn').forEach((btn) => btn.addEventListener('click', () => {
+      state.diningMode = btn.dataset.mode;
+      syncDiningModeUI();
+    }));
     dom.clearCartBtn.addEventListener('click', () => {
       state.cart = [];
       saveCart();
       renderCartAndCounts();
-      renderMenuGrid();
+      refreshDishControls();
       showToast('Order bag cleared');
     });
     dom.checkoutForm.addEventListener('submit', handleCheckoutSubmit);
@@ -1164,35 +1217,37 @@
       dom.checkoutForm.reset();
       clearCheckoutErrors();
       renderCartAndCounts();
-      renderMenuGrid();
+      refreshDishControls();
       closeCartDrawer();
       showToast('Ready for a new order');
     });
 
-    // Franchise form
-    if (dom.franchiseForm) {
-      dom.franchiseForm.addEventListener('submit', handleFranchiseSubmit);
-    }
+    if (dom.franchiseForm) dom.franchiseForm.addEventListener('submit', handleFranchiseSubmit);
 
     // Keep cart synchronized across tabs / pages
     window.addEventListener('storage', (e) => {
       if (e.key === STORAGE_KEY) {
         state.cart = loadCart();
         renderCartAndCounts();
-        renderMenuGrid();
+        refreshDishControls();
       }
     });
 
-    // Escape closes active overlay
+    // Trap focus inside open dialogs, Escape closes the top-most one
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!dom.customizerOverlay.hidden) closeCustomizer();
         else if (!dom.cartOverlay.hidden) closeCartDrawer();
-        else if (dom.primaryNav.classList.contains('is-open')) {
-          dom.primaryNav.classList.remove('is-open');
-          dom.navToggle.setAttribute('aria-expanded', 'false');
-          dom.navToggle.focus();
-        }
+        else if (dom.primaryNav.classList.contains('is-open')) { closeNav(); dom.navToggle.focus(); }
+      }
+      if (e.key === 'Tab') {
+        const open = !dom.customizerOverlay.hidden ? dom.customizerModal : !dom.cartOverlay.hidden ? dom.cartDrawer : null;
+        if (!open) return;
+        const f = [...open.querySelectorAll('button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])')].filter((n) => !n.disabled && n.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
   }
@@ -1205,11 +1260,25 @@
   if (dom.bestsellersGrid) renderBestsellers();
   if (dom.categoryPreviewGrid) renderCategoryPreview();
   if (dom.categoryPills) renderCategoryPills();
-  if (dom.menuGrid) renderMenuGrid();
-  if (dom.statsStrip) renderStats();
-  if (dom.reviewsGrid) renderReviews();
+  if (dom.menuSections) {
+    renderMenu();
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category');
+    if (cat && categoryById.has(cat)) {
+      // wait a frame so fonts/layout settle, then jump (no smooth scroll on arrival)
+      requestAnimationFrame(() => {
+        const target = document.getElementById(`cat-${cat}`);
+        if (target) { target.scrollIntoView({ block: 'start' }); setActivePill(cat); }
+      });
+    }
+  }
+  renderRatings();
+  renderReviews();
+  renderOutlets();
+  renderFranchise();
   syncDiningModeUI();
   renderCartAndCounts();
-  setupStatsCountUp();
   bindEvents();
+  FX.observe(document);
+  FX.bindPointerFx(document);
 })();

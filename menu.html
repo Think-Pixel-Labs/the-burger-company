@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Explore the complete 72-item menu of The Burger Company — Veg & Non-Veg Burgers, Crunchos, Meal Boxes, Pizza, Fried Chicken, Pasta, Rice Bowls, Injectors, Shakes & Desserts." />
+  <title>Menu & Prices — The Burger Company</title>
+  <meta name="description" content="The full Burger Company menu with prices: 72 dishes across 17 categories. Search, filter veg or non-veg, spice up, make it a meal and order." />
   <meta name="theme-color" content="#141210" />
-  <title>Full Menu (72 Items) — The Burger Company</title>
+  <meta property="og:title" content="Menu & Prices — The Burger Company" />
+  <meta property="og:description" content="The full Burger Company menu with prices: 72 dishes across 17 categories. Search, filter veg or non-veg, spice up, make it a meal and order." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/store-front.webp" />
   <link rel="icon" type="image/png" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>[data-reveal],.split-lines .line>span{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body id="top" class="page-menu">
-  <a class="skip-link" href="#menu">Skip to menu items</a>
-
-  <!-- Inline SVG icon sprite (zero structural emojis) -->
+  <a class="skip-link" href="#menu-body">Skip to menu</a>
   <svg class="svg-sprite" aria-hidden="true" focusable="false">
     <symbol id="icon-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -59,12 +62,18 @@
       <line x1="5" y1="12" x2="19" y2="12"></line>
       <polyline points="12 5 19 12 12 19"></polyline>
     </symbol>
-    <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="19" y1="12" x2="5" y2="12"></line>
-      <polyline points="12 19 5 12 12 5"></polyline>
-    </symbol>
     <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="20 6 9 17 4 12"></polyline>
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24" fill="currentColor">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
     </symbol>
     <symbol id="icon-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -99,29 +108,46 @@
       <path d="M7 2v20"></path>
       <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
     </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></symbol>
+    <symbol id="icon-arrow-up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-gamepad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="15" cy="13" r="1" fill="currentColor"/><circle cx="18" cy="11" r="1" fill="currentColor"/><rect x="2" y="6" width="20" height="12" rx="6"/></symbol>
+    <symbol id="icon-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="icon-sauce" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v3H9z"/><path d="M8 5h8l1 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/><path d="M7 13h10"/></symbol>
+    <symbol id="icon-paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="11" r="2"/><circle cx="9.5" cy="6" r="2"/><circle cx="14.5" cy="6" r="2"/><circle cx="18.5" cy="11" r="2"/><path d="M12 12c-3 0-6 3-6 6 0 2 2 3 4 2.5 1.2-.3 1.5-.5 2-.5s.8.2 2 .5c2 .5 4-.5 4-2.5 0-3-3-6-6-6z"/></symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+    <symbol id="icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1" fill="currentColor"/><circle cx="3.5" cy="12" r="1" fill="currentColor"/><circle cx="3.5" cy="18" r="1" fill="currentColor"/></symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+    <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+    <symbol id="icon-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol>
+    <symbol id="icon-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="icon-headset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"/><path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+    <symbol id="icon-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></symbol>
   </svg>
-
-  <!-- Sticky Header -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="index.html" aria-label="The Burger Company home">
-        <span class="brand-sticker">
-          <img src="assets/logo.png" alt="The Burger Company" width="48" height="48" />
-        </span>
-        <span class="brand-wordmark">
-          <strong>The Burger Company</strong>
-          <span>Grab the goodness!</span>
-        </span>
+        <span class="brand-sticker"><img src="assets/logo.png" alt="" width="46" height="46" /></span>
+        <span class="brand-wordmark"><strong>The Burger Company</strong><span>Grab the goodness!</span></span>
       </a>
-
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
+        <a href="menu.html" aria-current="page">Menu</a>
         <a href="index.html#bestsellers">Bestsellers</a>
-        <a href="menu.html" aria-current="page">Full Menu</a>
         <a href="index.html#story">Our Story</a>
+        <a href="index.html#outlets">Outlets</a>
         <a href="index.html#franchise">Franchise</a>
       </nav>
-
       <div class="header-actions">
         <button class="cart-trigger" id="cart-trigger" type="button" aria-label="Open order bag" aria-haspopup="dialog" aria-expanded="false" aria-controls="cart-drawer">
           <svg class="icon" aria-hidden="true"><use href="#icon-bag"></use></svg>
@@ -129,128 +155,129 @@
           <span class="cart-badge" id="header-cart-count">0</span>
           <span class="cart-subtotal" id="header-cart-total">₹0</span>
         </button>
-
         <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
           <svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg>
         </button>
       </div>
     </div>
   </header>
-
-  <main>
-    <!-- Compact Menu Page Hero -->
-    <section class="menu-page-hero">
-      <div class="container menu-page-hero-inner">
+  <main id="main">
+    <section class="menu-hero on-ink" aria-labelledby="menu-title">
+      <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-dots"></span></div>
+      <div class="container menu-hero-grid">
         <div>
-          <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">
-              <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
-              <span>Home</span>
-            </a>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Full Menu</span>
-          </nav>
-          <h1 class="menu-page-title">Full Menu <span class="menu-page-pill">72 Items</span></h1>
-          <p class="menu-page-sub">
-            Official prices across 17 categories — Veg &amp; Non-Veg Burgers, Crunchos, Meal Boxes, Pizza, Fried Chicken, Pasta, Injectors, Thick Shakes &amp; Desserts.
-          </p>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
+          <h1 id="menu-title" class="split-lines" data-split><span class="line" style="--i:0"><span>The <em>menu</em></span></span></h1>
+          <p data-reveal style="--d:2">Every dish with its price, sorted and searchable. Tap a dish to customise it, make it a meal for +₹89 and add dips.</p>
+          <div class="hero-proof" data-reveal style="--d:3">
+            <span class="chip"><strong>72</strong> dishes</span>
+            <span class="chip"><strong>17</strong> categories</span>
+            <span class="chip"><strong>+₹89</strong> make it a meal</span>
+            <span class="chip">Extra 5% GST</span>
+          </div>
         </div>
-        <div class="menu-page-badges">
-          <span class="hero-info-chip">Meal Combo +₹89</span>
-          <span class="hero-info-chip">Extra 5% GST</span>
+        <div class="menu-hero-art" aria-hidden="true">
+          <img src="assets/menu/mr-crunchos.webp" alt="" width="640" height="640" />
+          <img src="assets/menu/watermelon-injector.webp" alt="" width="640" height="640" />
         </div>
       </div>
     </section>
 
-    <!-- Full Interactive Menu Browser -->
-    <section class="menu-band menu-band-page" id="menu" aria-labelledby="menu-heading">
-      <h2 class="sr-only" id="menu-heading">Browse and order menu items</h2>
-
-      <!-- Filter Toolbar (sticky on desktop, normal flow on mobile so screen stays open) -->
-      <div class="filter-toolbar" id="filter-toolbar">
-        <div class="container filter-inner">
-          <div class="filter-top-row">
-            <div class="search-field">
-              <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
-              <label class="sr-only" for="menu-search">Search menu items</label>
-              <input id="menu-search" type="search" placeholder="Search burgers, crunchos, pasta, spicy, injectors..." autocomplete="off" />
-              <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>
-                <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-close"></use></svg>
-              </button>
-            </div>
-
-            <div class="filter-chips-group">
-              <div class="segmented" id="diet-filters" role="group" aria-label="Filter by diet">
-                <button class="seg-btn is-active" type="button" data-diet="all" aria-pressed="true">All</button>
-                <button class="seg-btn" type="button" data-diet="veg" aria-pressed="false">
-                  <span class="diet-dot diet-dot-veg" aria-hidden="true"></span>
-                  <span>Veg</span>
-                </button>
-                <button class="seg-btn" type="button" data-diet="non-veg" aria-pressed="false">
-                  <span class="diet-dot diet-dot-nonveg" aria-hidden="true"></span>
-                  <span>Non-Veg</span>
-                </button>
-              </div>
-
-              <div class="flag-group" id="flag-filters" role="group" aria-label="Filter by badge">
-                <button class="flag-btn" type="button" data-flag="spicy" aria-pressed="false">
-                  <svg class="icon icon-xs icon-red" aria-hidden="true"><use href="#icon-flame"></use></svg>
-                  <span>Spicy</span>
-                </button>
-                <button class="flag-btn" type="button" data-flag="new" aria-pressed="false">
-                  <span>New</span>
-                </button>
-              </div>
-            </div>
+    <div class="menu-bar" id="menu-bar">
+      <div class="container menu-bar-inner">
+        <div class="search-field">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <label class="sr-only" for="menu-search">Search the menu</label>
+          <input id="menu-search" type="search" placeholder="Search burgers, crunchos, fries, shakes…" autocomplete="off" enterkeyhint="search" />
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </div>
+        <div class="filter-chips-group">
+          <div class="segmented" id="diet-filters" role="group" aria-label="Filter by diet">
+            <button class="seg-btn" type="button" data-diet="all" aria-pressed="true">All</button>
+            <button class="seg-btn" type="button" data-diet="veg" aria-pressed="false"><span class="diet-dot" aria-hidden="true"></span><span>Veg</span></button>
+            <button class="seg-btn" type="button" data-diet="non-veg" aria-pressed="false"><span class="diet-dot diet-dot-nonveg" aria-hidden="true"></span><span>Non-Veg</span></button>
           </div>
-
-          <div class="category-rail" id="category-pills" role="tablist" aria-label="Menu categories"></div>
+          <div class="flag-group" id="flag-filters" role="group" aria-label="Filter by badge">
+            <button class="flag-btn" type="button" data-flag="spicy" aria-pressed="false"><svg class="icon icon-xs icon-red" aria-hidden="true"><use href="#icon-flame"></use></svg><span>Spicy</span></button>
+            <button class="flag-btn" type="button" data-flag="new" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-sparkle"></use></svg><span>New</span></button>
+          </div>
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" aria-pressed="true" aria-label="Card view"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg></button>
+            <button type="button" data-view="list" aria-pressed="false" aria-label="Compact list view"><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg></button>
+          </div>
         </div>
       </div>
+      <div class="cat-rail-wrap"><nav class="cat-rail" id="category-pills" aria-label="Menu categories"></nav></div>
+    </div>
 
-      <div class="container menu-content">
-        <div class="menu-status-bar">
-          <p class="menu-count" id="menu-count" aria-live="polite">Showing 72 of 72 items</p>
-          <span class="gst-pill">*Extra 5% GST applicable</span>
+    <section class="menu-body" id="menu-body" aria-label="Menu items">
+      <div class="container">
+        <div class="menu-count-line"><span id="menu-count" aria-live="polite">Showing <b>72</b> dishes</span><button class="text-btn-danger" id="reset-filters-btn-top" type="button" hidden>Reset filters</button></div>
+        <div id="menu-sections"></div>
+        <div class="menu-empty" id="menu-empty" hidden>
+          <h3 class="display">Nothing matches</h3>
+          <p id="menu-empty-text">Try a different word or loosen the filters.</p>
+          <button class="btn btn-primary" id="reset-filters-btn" type="button">Reset filters</button>
         </div>
-
-        <div class="menu-grid" id="menu-grid"></div>
-        <div class="empty-state" id="menu-empty" hidden>
-          <div class="empty-icon" aria-hidden="true">
-            <svg class="icon icon-lg"><use href="#icon-search"></use></svg>
-          </div>
-          <h3>No dishes match those filters</h3>
-          <p id="menu-empty-text">Try clearing your search term or switching back to all categories.</p>
-          <button class="btn btn-dark" id="reset-filters-btn" type="button">Reset All Filters</button>
-        </div>
+        <p class="menu-note"><b>Good to know.</b> All prices are in ₹ and exclude 5% GST. Meal upgrade (+₹89) adds Golden Fries and a chilled Coke to eligible burgers and crunchos. Prices follow the official TBC menu and can differ on delivery apps and between outlets.</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="container footer-cols">
       <div class="footer-brand">
-        <span class="brand-sticker brand-sticker-sm">
-          <img src="assets/logo.png" alt="The Burger Company" width="40" height="40" />
-        </span>
-        <div>
-          <strong>The Burger Company</strong>
-          <p>*Extra 5% GST to be applied on all menu prices.</p>
+        <a class="brand-link" href="index.html" aria-label="The Burger Company home">
+          <span class="brand-sticker"><img src="assets/logo.png" alt="" width="46" height="46" loading="lazy" /></span>
+          <span class="brand-wordmark"><strong>The Burger Company</strong><span>Grab the goodness!</span></span>
+        </a>
+        <p>India’s homegrown burger chain, born in Gurugram in 2018 and now serving 100+ outlets across 40+ cities.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/theburgercompanyindia" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+          <a href="https://www.facebook.com/theburgercompanyindia/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+          <a href="https://www.linkedin.com/company/theburgercompanyindia" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
         </div>
       </div>
-
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="index.html">Home</a>
-        <a href="index.html#bestsellers">Bestsellers</a>
-        <a href="menu.html" aria-current="page">Full Menu</a>
-        <a href="index.html#story">Our Story</a>
-        <a href="index.html#franchise">Franchise</a>
-      </nav>
-
-      <p class="footer-note">Presentation redesign concept built using official The Burger Company menu data. Checkout is a local demo.</p>
+      <div>
+        <h4>Order</h4>
+        <ul>
+          <li><a href="menu.html?category=veg-burgers">Veg Burgers</a></li>
+          <li><a href="menu.html?category=non-veg-burgers">Non-Veg Burgers</a></li>
+          <li><a href="menu.html?category=crunchos">Crunchos</a></li>
+          <li><a href="menu.html?category=injectors">Injectors</a></li>
+          <li><a href="menu.html?category=milkshakes">Milkshakes</a></li>
+          <li><a href="menu.html">Full menu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#story">Our story</a></li>
+          <li><a href="index.html#outlets">Outlets</a></li>
+          <li><a href="index.html#press">In the press</a></li>
+          <li><a href="index.html#franchise">Franchise</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Say hello</h4>
+        <ul>
+          <li><a href="tel:+918800253006">+91 88002 53006</a></li>
+          <li><a href="mailto:support@theburgercompany.co">support@theburgercompany.co</a></li>
+          <li><a href="mailto:franchise@theburgercompany.co">franchise@theburgercompany.co</a></li>
+          <li><a href="https://theburgercompany.co/" target="_blank" rel="noopener">theburgercompany.co</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-mega" aria-hidden="true">Grab the goodness</p>
+    <div class="footer-base">
+      <div class="container">
+        <span>*Extra 5% GST applies on all menu prices.</span>
+        <span>Concept redesign by Think Pixel Labs · ordering and enquiry forms are a local demo.</span>
+      </div>
     </div>
   </footer>
-
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></button>
   <!-- Mobile Sticky Bag Bar -->
   <div class="mobile-bag-bar" id="mobile-bag-bar" hidden>
     <div class="mobile-bag-info">
@@ -269,56 +296,39 @@
       <button class="modal-close" id="customizer-close" type="button" aria-label="Close customizer">
         <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
       </button>
-
-      <div class="customizer-header">
-        <div class="customizer-thumb">
-          <img id="customizer-image" src="assets/burger-classic.png" alt="" />
-        </div>
-        <div class="customizer-info">
+      <div class="cz-hero"><img id="customizer-image" src="assets/menu/veg-rockstar.webp" alt="" width="360" height="360" /></div>
+      <div class="cz-main">
+        <div class="cz-head">
           <div class="customizer-badges" id="customizer-badges"></div>
           <h2 id="customizer-title">Item Name</h2>
           <p id="customizer-desc">Description</p>
         </div>
-      </div>
-
-      <div class="customizer-body" id="customizer-body">
-        <fieldset class="opt-group" id="variant-group" hidden>
-          <legend>Choose Option</legend>
-          <div class="opt-list" id="variant-options"></div>
-        </fieldset>
-
-        <fieldset class="opt-group" id="meal-group" hidden>
-          <legend>Meal Upgrade</legend>
-          <label class="opt-card opt-card-highlight">
-            <input type="checkbox" id="meal-checkbox" />
-            <span class="opt-card-copy">
-              <strong>Make it a Meal</strong>
-              <span>Add Golden Fries + Chilled Coke</span>
-            </span>
-            <span class="opt-card-price">+₹89</span>
-          </label>
-        </fieldset>
-
-        <fieldset class="opt-group" id="addons-group" hidden>
-          <legend>Add-Ons &amp; Dips</legend>
-          <div class="opt-list" id="addon-options"></div>
-        </fieldset>
-      </div>
-
-      <div class="customizer-footer">
-        <div class="qty-stepper" aria-label="Quantity">
-          <button type="button" id="customizer-qty-dec" aria-label="Decrease quantity">
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-minus"></use></svg>
-          </button>
-          <span id="customizer-qty" aria-live="polite">1</span>
-          <button type="button" id="customizer-qty-inc" aria-label="Increase quantity">
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-plus"></use></svg>
-          </button>
+        <div class="customizer-body" id="customizer-body">
+          <fieldset class="opt-group" id="variant-group" hidden>
+            <legend>Choose option</legend>
+            <div class="opt-list" id="variant-options"></div>
+          </fieldset>
+          <fieldset class="opt-group" id="meal-group" hidden>
+            <legend>Make it a meal</legend>
+            <label class="opt-card opt-card-highlight">
+              <input type="checkbox" id="meal-checkbox" />
+              <span class="opt-card-copy"><strong>Add Golden Fries + Chilled Coke</strong><span>Turn any burger into a full meal</span></span>
+              <span class="opt-card-price">+₹89</span>
+            </label>
+          </fieldset>
+          <fieldset class="opt-group" id="addons-group" hidden>
+            <legend>Add-ons &amp; dips</legend>
+            <div class="opt-list" id="addon-options"></div>
+          </fieldset>
         </div>
-
-        <button class="btn btn-primary btn-add-confirm" id="customizer-add-btn" type="button">
-          Add to Bag &mdash; ₹0
-        </button>
+        <div class="customizer-footer">
+          <div class="qty-stepper" aria-label="Quantity">
+            <button type="button" id="customizer-qty-dec" aria-label="Decrease quantity"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-minus"></use></svg></button>
+            <span id="customizer-qty" aria-live="polite">1</span>
+            <button type="button" id="customizer-qty-inc" aria-label="Increase quantity"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+          </div>
+          <button class="btn btn-add-confirm" id="customizer-add-btn" type="button">Add to Bag — ₹0</button>
+        </div>
       </div>
     </div>
   </div>
@@ -328,144 +338,98 @@
     <aside class="drawer-panel" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
       <div class="drawer-header">
         <div>
-          <h2 id="drawer-title">Your Order Bag</h2>
+          <h2 class="display" id="drawer-title">Your Order Bag</h2>
           <p class="drawer-sub" id="drawer-subtitle">Prices exclude 5% GST</p>
         </div>
-        <button class="modal-close" id="cart-close" type="button" aria-label="Close order bag">
-          <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
-        </button>
+        <button class="modal-close" id="cart-close" type="button" aria-label="Close order bag"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
       </div>
 
-      <!-- View 1: Cart & Checkout -->
       <div class="drawer-scroll" id="cart-view">
         <div class="empty-cart" id="cart-empty">
-          <div class="empty-icon" aria-hidden="true">
-            <svg class="icon icon-lg"><use href="#icon-bag"></use></svg>
-          </div>
-          <h3>Your bag is empty</h3>
-          <p>Add a ₹49 Veg Rockstar, fiery Ghost Rider, or signature Injector to start your order.</p>
+          <div class="empty-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-bag"></use></svg></div>
+          <h3 class="display">Your bag is empty</h3>
+          <p>Start with a ₹49 Veg Rockstar, a fiery Ghost Rider or a Blue Ocean Injector.</p>
           <button class="btn btn-primary" id="cart-browse-btn" type="button">Browse Menu</button>
         </div>
 
         <div id="cart-filled" hidden>
           <div class="dining-modes" id="dining-modes" role="group" aria-label="Dining mode">
-            <button class="mode-btn is-active" type="button" data-mode="delivery" aria-pressed="true">
-              <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-delivery"></use></svg>
-              <span>Delivery</span>
-            </button>
-            <button class="mode-btn" type="button" data-mode="takeaway" aria-pressed="false">
-              <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-store"></use></svg>
-              <span>Takeaway</span>
-            </button>
-            <button class="mode-btn" type="button" data-mode="dine-in" aria-pressed="false">
-              <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-utensils"></use></svg>
-              <span>Dine-In</span>
-            </button>
+            <button class="mode-btn is-active" type="button" data-mode="delivery" aria-pressed="true"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-delivery"></use></svg><span>Delivery</span></button>
+            <button class="mode-btn" type="button" data-mode="takeaway" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-store"></use></svg><span>Takeaway</span></button>
+            <button class="mode-btn" type="button" data-mode="dine-in" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-utensils"></use></svg><span>Dine-In</span></button>
           </div>
 
           <div class="cart-lines-head">
             <span id="cart-lines-label">0 items</span>
-            <button class="text-btn-danger" id="clear-cart-btn" type="button">Clear Bag</button>
+            <button class="text-btn-danger" id="clear-cart-btn" type="button">Clear bag</button>
           </div>
           <div class="cart-items" id="cart-items"></div>
 
           <div class="bill-summary" id="cart-summary">
-            <div class="bill-row">
-              <span>Item Subtotal</span>
-              <span id="bill-subtotal">₹0</span>
-            </div>
-            <div class="bill-row">
-              <span>GST (5%)</span>
-              <span id="bill-gst">₹0</span>
-            </div>
-            <div class="bill-row bill-total">
-              <span>Grand Total</span>
-              <span id="bill-total">₹0</span>
-            </div>
+            <div class="bill-row"><span>Item subtotal</span><span id="bill-subtotal">₹0</span></div>
+            <div class="bill-row"><span>GST (5%)</span><span id="bill-gst">₹0</span></div>
+            <div class="bill-row bill-total"><span>Grand total</span><span id="bill-total">₹0</span></div>
           </div>
 
           <form class="checkout-form" id="checkout-form" novalidate>
-            <h3>Customer Details <span class="demo-chip">Demo Checkout</span></h3>
+            <h3 class="display">Your details <span class="demo-chip">DEMO CHECKOUT</span></h3>
             <div class="form-error-summary" id="checkout-error-summary" role="alert" tabindex="-1" hidden></div>
-
             <div class="form-field">
-              <label for="co-name">Full Name</label>
-              <input id="co-name" name="name" type="text" placeholder="Enter your name" aria-describedby="co-name-error" required />
+              <label for="co-name">Full name</label>
+              <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" aria-describedby="co-name-error" required />
               <span class="field-error" id="co-name-error" role="alert"></span>
             </div>
-
             <div class="form-field">
-              <label for="co-phone">Mobile Number</label>
-              <input id="co-phone" name="phone" type="tel" inputmode="numeric" placeholder="10-digit Indian number" aria-describedby="co-phone-error" required />
+              <label for="co-phone">Mobile number</label>
+              <input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit Indian number" aria-describedby="co-phone-error" required />
               <span class="field-error" id="co-phone-error" role="alert"></span>
             </div>
-
             <div class="form-field" id="co-address-group">
-              <label for="co-address" id="co-address-label">Delivery Address</label>
+              <label for="co-address" id="co-address-label">Delivery address</label>
               <textarea id="co-address" name="address" rows="2" placeholder="Flat / street / sector / landmark" aria-describedby="co-address-error"></textarea>
               <span class="field-error" id="co-address-error" role="alert"></span>
             </div>
-
             <fieldset class="pay-group">
-              <legend>Payment Mode (Demo Only)</legend>
+              <legend>Payment mode (demo only)</legend>
               <div class="pay-options">
-                <label class="pay-pill">
-                  <input type="radio" name="paymentMethod" value="upi" checked />
-                  <span>UPI</span>
-                </label>
-                <label class="pay-pill">
-                  <input type="radio" name="paymentMethod" value="card" />
-                  <span>Card</span>
-                </label>
-                <label class="pay-pill">
-                  <input type="radio" name="paymentMethod" value="cash" />
-                  <span>Cash</span>
-                </label>
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="upi" checked /><span>UPI</span></label>
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="card" /><span>Card</span></label>
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="cash" /><span>Cash</span></label>
               </div>
               <span class="field-error" id="co-payment-error" role="alert"></span>
             </fieldset>
-
-            <button class="btn btn-primary btn-lg btn-full" id="place-order-btn" type="submit">
-              Place Demo Order &mdash; ₹0
-            </button>
-            <p class="checkout-note">No real payment is processed. Generates an instant printable order receipt.</p>
+            <button class="btn btn-primary btn-lg btn-full" id="place-order-btn" type="submit">Place Demo Order — ₹0</button>
+            <p class="checkout-note">No real payment is processed. You get an instant printable receipt.</p>
           </form>
         </div>
       </div>
 
-      <!-- View 2: Order Receipt -->
       <div class="drawer-scroll receipt-view" id="receipt-view" hidden>
         <div class="receipt-hero">
-          <div class="receipt-check" aria-hidden="true">
-            <svg class="icon"><use href="#icon-check"></use></svg>
-          </div>
-          <h3>Order Confirmed (Demo)</h3>
+          <div class="receipt-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></div>
+          <h3 class="display">Order confirmed (demo)</h3>
           <p class="receipt-id" id="receipt-order-id">#TBC-0000</p>
           <p class="receipt-meta" id="receipt-meta"></p>
         </div>
-
         <div class="receipt-card">
           <div class="receipt-customer" id="receipt-customer"></div>
           <div class="receipt-items" id="receipt-items"></div>
           <div class="bill-summary" id="receipt-totals"></div>
         </div>
-
         <div class="receipt-actions">
-          <button class="btn btn-outline-dark btn-full" id="receipt-print-btn" type="button">
-            <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-printer"></use></svg>
-            <span>Print Receipt</span>
-          </button>
-          <button class="btn btn-primary btn-full" id="receipt-new-btn" type="button">Start New Order</button>
+          <button class="btn btn-outline-dark btn-full" id="receipt-print-btn" type="button"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-printer"></use></svg><span>Print receipt</span></button>
+          <button class="btn btn-primary btn-full" id="receipt-new-btn" type="button">Start new order</button>
         </div>
       </div>
     </aside>
   </div>
 
-  <!-- Live Toast Region -->
   <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
 
   <script src="menu-data.js"></script>
+  <script src="site-data.js"></script>
   <script src="order-logic.js"></script>
+  <script src="fx.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

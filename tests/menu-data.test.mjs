@@ -15,7 +15,11 @@ test('menu data module exports valid TBC catalog matching official menu', () => 
   assert.equal(data.brand.mealUpgradePrice, 89);
   assert.equal(data.brand.maxLineQty, 20);
   assert.equal(data.brand.stats.length, 3);
-  assert.equal(data.brand.reviews.length, 4);
+  assert.equal(data.brand.reviews.length, 8);
+  for (const r of data.brand.reviews) {
+    assert.ok(r.author && r.quote && r.source && r.outlet, `Incomplete review for ${r.author}`);
+  }
+  assert.equal(data.brand.ratings.length, 3);
 
   assert.equal(data.categories.length, 17);
   assert.equal(data.addOns.length, 5);
@@ -138,6 +142,12 @@ test('menu data module exports valid TBC catalog matching official menu', () => 
       'blue-ocean-injector',
       'cheese-chicken-crunchos',
       'chicken-meal-box',
+      'choco-oreo-milkshake',
+      'messy-mutton',
+      'mexican-marvel',
+      'mr-crunchos',
+      'nutella-waffle',
+      'tbc-cheese-loaded-fries',
       'the-ghost-rider',
       'veg-rockstar',
     ]

@@ -1,0 +1,149 @@
+[
+  {
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "area": "Palam Vihar",
+    "address": "GF 11, Global Foyer Mall, Palam Vihar, Gurgaon",
+    "phone": "+91 95991 36414",
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-palam-vihar",
+    "verified": true,
+    "note": "First outlet opened 2018"
+  },
+  {
+    "city": "Gurgaon",
+    "state": "Haryana",
+    "area": "Sector 50",
+    "address": "G-47, Ground Floor, Baani Square, Sector 50, Gurgaon",
+    "phone": "+919311244994",
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/order",
+    "verified": true
+  },
+  {
+    "city": "Delhi",
+    "state": "Delhi",
+    "area": "Janakpuri",
+    "address": "A-5B-A5C/107A, Janakpuri, New Delhi",
+    "phone": "+917206262513",
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-janakpuri-new-delhi/order",
+    "verified": true
+  },
+  {
+    "city": "Delhi",
+    "state": "Delhi",
+    "area": "Vijay Nagar",
+    "address": "Shop 2 H-15B, Hudson Lane, Vijay Nagar, New Delhi",
+    "phone": "+918383912125",
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-vijay-nagar-new-delhi/order",
+    "verified": true
+  },
+  {
+    "city": "Delhi",
+    "state": "Delhi",
+    "area": "Sector 8, Dwarka",
+    "address": "RZ F-770/32, Palam Colony, Gali 12, Near Gyan Sagar Public School, Sector 8, Dwarka, New Delhi",
+    "phone": "+919555132525",
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-8-dwarka-new-delhi/order",
+    "verified": true
+  },
+  {
+    "city": "Delhi",
+    "state": "Delhi",
+    "area": "Rohini",
+    "address": "Shop 52, Ground Floor, Sector 2, Pocket 6, Rohini, New Delhi",
+    "phone": null,
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-rohini-new-delhi",
+    "verified": true
+  },
+  {
+    "city": "Delhi",
+    "state": "Delhi",
+    "area": "Vikaspuri",
+    "address": "1/ 3A, Corner Shop, Vikaspuri, New Delhi",
+    "phone": null,
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-vikaspuri-new-delhi",
+    "verified": true
+  },
+  {
+    "city": "Faridabad",
+    "state": "Haryana",
+    "area": "Sector 79/81",
+    "address": "Shop 7, Royal Residency, Omaxe World Street, Sector 79, Near Sector 81, Faridabad",
+    "phone": null,
+    "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-81-faridabad",
+    "verified": true,
+    "note": "180th outlet, opened Nov 2024"
+  },
+  {
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "area": "High Street Market, Gaur Saundaryam",
+    "address": "Shop No: GF-55&56, Gaur Saundaryam High Street, Greater Noida West",
+    "phone": "9810129996",
+    "sourceUrl": "https://www.instagram.com/tbcgaursaundaryam/",
+    "verified": true
+  },
+  {
+    "city": "Greater Noida",
+    "state": "Uttar Pradesh",
+    "area": "Alpha II Commercial Belt",
+    "address": "Alpha II Commercial Belt, Greater Noida",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/noida-1/the-burger-company-alpha-ii-commercial-belt-greater-noida-rest660790",
+    "verified": true
+  },
+  {
+    "city": "Katihar",
+    "state": "Bihar",
+    "area": "Tiarpara",
+    "address": "Khata no. 672, Kesra no. 525(k), Dukan no. 1 and 2 Opposite V-mart Mirchibari, Achran, Katihar Sadar, Katihar, Bihar-854105",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/katihar/the-burger-company-v-mart-mirchibari-tiarpara-rest1459008",
+    "verified": true
+  },
+  {
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "area": "Freeganj",
+    "address": "Freeganj and Nanakheda area, Ujjain",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/ujjain/the-burger-company-freeganj-and-nanakheda-rest1067208",
+    "verified": true
+  },
+  {
+    "city": "Chaibasa",
+    "state": "Jharkhand",
+    "area": "Masoodpur",
+    "address": "Masoodpur area, Chaibasa",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/chaibasa/the-burger-company-masoodpur-chai-basa-rest802187",
+    "verified": true
+  },
+  {
+    "city": "Amroha",
+    "state": "Uttar Pradesh",
+    "area": "Guzri Mohalla",
+    "address": "Guzri Mohalla, Amroha",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/amroha/the-burger-company-guzri-mohalla-rest791372",
+    "verified": true
+  },
+  {
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "area": "Thyagaraya Nagar",
+    "address": "Thyagaraya Nagar, Chennai",
+    "phone": null,
+    "sourceUrl": "https://www.swiggy.com/city/chennai/the-burger-company-thyagaraya-nagar-rest611639",
+    "verified": true
+  },
+  {
+    "city": "Multiple",
+    "state": "Pan-India",
+    "area": "Delivery across metros and tier-2/3 cities",
+    "address": "Bangalore, Hyderabad, Mumbai, Pune, Kolkata, Kochi, Ahmedabad, Chandigarh, Coimbatore, Jaipur, Lucknow, Thiruvananthapuram, Vizag, Central Goa, Nagpur, Vadodara",
+    "phone": "91-8800253006",
+    "sourceUrl": "https://theburgercompany.co/",
+    "verified": true,
+    "note": "Available on Zomato and Swiggy across these cities; exact count per city varies"
+  }
+]

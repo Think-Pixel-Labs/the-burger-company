@@ -1,0 +1,551 @@
+{
+  "sources": [
+    {
+      "name": "Zomato - Sector 31, Gurgaon",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews",
+      "rating": 4.2,
+      "reviewCount": 458,
+      "deliveryRating": 4.1,
+      "deliveryReviewCount": 13300,
+      "priceForTwo": "₹500",
+      "hours": "11:00 AM - 12:00 AM",
+      "address": "15, 1st Floor, Huda Market, Sector 31, Gurgaon",
+      "phone": "+919878028469",
+      "tags": ["American", "Burger", "Fast Food", "Pizza", "Coffee", "Street Food"],
+      "fetched": true,
+      "notes": "Largest outlet, dining and delivery ratings. Gaming zone, lively ambience."
+    },
+    {
+      "name": "Zomato - Palam Vihar, Gurgaon",
+      "url": "https://www.zomato.com/ncr/the-burger-company-palam-vihar",
+      "rating": 4.3,
+      "reviewCount": 256,
+      "deliveryRating": 3.8,
+      "deliveryReviewCount": 3159,
+      "priceForTwo": "₹500",
+      "hours": "11:00 AM - 2:00 AM",
+      "address": "Ground Floor 11, Global Foyer, Palam Vihar, Gurgaon",
+      "phone": "+917428342083",
+      "tags": ["American", "Burger", "Fast Food", "Pizza", "Coffee", "Street Food"],
+      "fetched": true,
+      "notes": "Known for cozy ambiance, polite staff, great recommendations, bang for the buck."
+    },
+    {
+      "name": "Zomato - Sector 50, Gurgaon",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/reviews",
+      "rating": 3.6,
+      "reviewCount": 9,
+      "deliveryRating": 4.2,
+      "deliveryReviewCount": 214,
+      "priceForTwo": "₹500",
+      "hours": "11:00 AM - 12:00 AM",
+      "address": "G-47, Ground Floor, Baani Square, Sector 50, Gurgaon",
+      "phone": "+919311244994",
+      "tags": ["American", "Burger", "Fast Food", "Pizza", "Coffee", "Street Food"],
+      "fetched": true,
+      "notes": "Mixed reviews, service concerns reported. Rude staff mentioned in recent reviews."
+    },
+    {
+      "name": "Magicpin - Sector 31, Gurgaon",
+      "url": "https://magicpin.in/Gurgaon/Sector-31/Restaurant/The-Burger-Company/store/557254",
+      "rating": 4.2,
+      "reviewCount": 3433,
+      "onlineReviewsRating": 4.8,
+      "onlineReviewsCount": 842,
+      "priceForTwo": "₹300-₹500",
+      "hours": "11:00 AM - 3:00 AM",
+      "address": "SCO 15, 1st Floor, Huda Market, Sector 31, Gurgaon",
+      "phone": "+911244080991",
+      "tags": ["Burger", "Chicken", "Family", "Fast Food"],
+      "fetched": true,
+      "notes": "Instagrammable burgers, lively ambience. Issues with cold food, missing items reported."
+    },
+    {
+      "name": "District.in - Sector 31, Gurgaon",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "rating": 4.2,
+      "reviewCount": 458,
+      "priceForTwo": "₹500",
+      "hours": "11:00 AM - 11:59 PM",
+      "address": "15, 1st Floor, Huda Market, Sector 31, Gurgaon",
+      "tags": ["American", "Italian", "North Indian"],
+      "fetched": true,
+      "notes": "Gaming zone, excellent location, fantastic decoration, cool vibes."
+    },
+    {
+      "name": "Tripadvisor - Palam Vihar",
+      "url": "https://www.tripadvisor.in/Restaurant_Review-g297615-d20374935-Reviews-The_Burger_Company-Gurugram_Gurgaon_Gurgaon_District_Haryana.html",
+      "rating": 5.0,
+      "reviewCount": 1,
+      "priceForTwo": "₹",
+      "address": "GF 11, Global Foyer Mall, Palam Vihar, Gurgaon",
+      "phone": "+91 95991 36414",
+      "tags": ["Italian", "American", "Fast Food"],
+      "fetched": true,
+      "notes": "Limited review count but high rating. Premium gourmet burgers focus."
+    },
+    {
+      "name": "EazyDiner - Sector 31, Gurgaon",
+      "url": "https://www.eazydiner.com/delhi-ncr/the-burger-company-sector-31-gurgaon-674093",
+      "rating": 4.4,
+      "reviewCount": 26,
+      "priceForTwo": "₹300",
+      "hours": "11:00 AM - 12:00 AM",
+      "address": "HUDA Market, SCO 15, 1st Floor, Sector 31, Gurugram, Haryana",
+      "tags": ["Burgers"],
+      "fetched": true,
+      "notes": "Dining reservation platform."
+    },
+    {
+      "name": "Swiggy - Chandigarh, Sector 36",
+      "url": "https://www.swiggy.com/restaurants/chandigarh/sector-36/the-burger-company-514819/dineout",
+      "rating": 4.5,
+      "reviewCount": 50,
+      "priceForTwo": "₹400",
+      "hours": "Until 11:00 PM",
+      "address": "Booth No 158, Sector 36-D, Sector 36, Chandigarh",
+      "tags": ["Burger", "Beverages"],
+      "fetched": true,
+      "notes": "Chandigarh expansion outlet."
+    },
+    {
+      "name": "Swiggy - Pune, Hinjewadi",
+      "url": "https://www.swiggy.com/city/pune/the-burger-company-hinjewadi-phase-3-rest1018819",
+      "rating": 4.4,
+      "reviewCount": 526,
+      "priceForTwo": "₹300",
+      "address": "Shop 22, VJ Happiness Street, Mulshi, Hinjewadi Phase 2, Pune",
+      "tags": ["Burgers"],
+      "fetched": true,
+      "notes": "South India expansion."
+    },
+    {
+      "name": "Swiggy - Greater Noida",
+      "url": "https://www.swiggy.com/city/noida-1/the-burger-company-alpha-ii-commercial-belt-greater-noida-rest660790",
+      "rating": 4.1,
+      "reviewCount": 143,
+      "priceForTwo": "₹300",
+      "address": "Alpha II Commercial Belt, Greater Noida",
+      "tags": ["American Food"],
+      "fetched": true,
+      "notes": "NCR expansion."
+    },
+    {
+      "name": "Swiggy - Allahabad",
+      "url": "https://www.swiggy.com/city/allahabad/the-burger-company-rajapur-civil-lines-rest670549",
+      "rating": 4.1,
+      "reviewCount": 978,
+      "priceForTwo": "₹250",
+      "address": "Civil Lines, Allahabad",
+      "tags": ["Italian Food"],
+      "fetched": true,
+      "notes": "Tier II expansion outlet."
+    },
+    {
+      "name": "Restaurant Guru - Sector 31",
+      "url": "https://restaurant-guru.in/THE-BURGER-COMPANY-Gurugram-3",
+      "rating": 4.8,
+      "reviewCount": 2308,
+      "hours": "10:00 AM - 4:00 AM",
+      "address": "SHOP NO 15, 1st Floor, Huda Market, Sector 31, Gurugram",
+      "phone": "+91 98780 28469",
+      "tags": ["Burgers", "Mexican", "Tandoori", "Pizza"],
+      "fetched": true,
+      "notes": "Google aggregator - highest ratings consolidated."
+    },
+    {
+      "name": "Official Website",
+      "url": "https://theburgercompany.co/",
+      "rating": null,
+      "reviewCount": null,
+      "priceForTwo": null,
+      "hours": null,
+      "address": "GF 11, Global Foyer Mall, Palam Vihar, Gurgaon, Haryana 122017 (HQ)",
+      "tags": ["American", "Burger", "QSR"],
+      "fetched": true,
+      "notes": "Founded 2018 by Neelam Singh. 150+ outlets in 50+ cities as of Jul 2025. Tagline: 'Grab the goodness!'"
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Aakriti Chandna",
+      "rating": 5,
+      "text": "Visited this place with my friend and loved their Mr Crunchos Burger, oreo shake, blue lagoon injector and their fries the most. The food was excellent and so was the ambience! Had a great time, looking forward to visit again",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews",
+      "date": "Apr 09, 2025"
+    },
+    {
+      "author": "Amandeep Singh",
+      "rating": 5,
+      "text": "Ms shweta was super awesome and always very helpful and have a very pleasant nature .. special appreciation to her ..",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews",
+      "date": "Jan 02, 2025"
+    },
+    {
+      "author": "Sumit",
+      "rating": 5,
+      "text": "I visited the Sec-31 Store last evening, and the ambiance was very good. Food quality and service was excellent, staff is also very good and polite. giving 5 star rating to this restaurant.",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Kartavya",
+      "rating": 5,
+      "text": "food is amazing and loved the ambience here must try are cheesy fries and blueberry lemonade",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Sugam",
+      "rating": 5,
+      "text": "Good service and ummi food and quality best' and parking best quality fantastic 😍 daining free time wisit",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Sonali",
+      "rating": 4,
+      "text": "Great place with nice vibes! The pizza and loaded fries were very good, but pasta needs improvement- the sauce tasted a bit weird, could have added more cheese. Lots of board games to play while waiting for your food, making it a fun spot to hang out. The owner was extremely sweet and took feedback for improvements graciously.",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Hritik",
+      "rating": 4,
+      "text": "The ambience is good to hangout and the food is also value for the money. Nice place to go",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Tushar",
+      "rating": 2,
+      "text": "The food at this restaurant is excellent, but the service needs improvement. As we were finishing our meal, the owner asked us to hurry up and leave so others could have our table. This made us feel rushed and unwelcome. I understand that the restaurant can get busy and that there's a need to accommodate as many guests as possible. However, being asked to rush through our meal and leave before we had even finished was unacceptable. Dining out is not just about the food but also about the experience, and being asked to leave in such a manner.",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews",
+      "date": "Jul 19, 2024"
+    },
+    {
+      "author": "Gunveen",
+      "rating": 1,
+      "text": "Not only did the restaurant staff misbehave…they said that we dont care if you have paid…please pay us again….rubbish place …dont get fooled by the prices the food is BAD!!",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews",
+      "date": "Aug 21, 2024"
+    },
+    {
+      "author": "Lakshya",
+      "rating": 1,
+      "text": "the declined taking payment from zomato, when i asked they said that don't accept payments from zomato. also, the food was stale and my stomach is upset after eating the burger.",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "District.in",
+      "url": "https://www.district.in/dining/ncr/the-burger-company-sector-31",
+      "date": "2 years ago"
+    },
+    {
+      "author": "Mannat Uppal",
+      "rating": 1,
+      "text": "very rude staff, threatens and forces to dine in.",
+      "outlet": "Sector 50, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/reviews",
+      "date": "15 days ago"
+    },
+    {
+      "author": "Nikhil",
+      "rating": 1,
+      "text": "The owner is actually so rude. Insists on sitting at the outlet and he actually said I won't let you take the food out. The worst service I've ever received at any restaurant is provided here. The burger was also not fresh. The quality of the ingredients was not good. Not recommended at all",
+      "outlet": "Sector 50, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/reviews",
+      "date": "15 days ago"
+    },
+    {
+      "author": "Ravi",
+      "rating": 1,
+      "text": "Unclear t&c on payment offers, insists on paying service changes",
+      "outlet": "Sector 50, Gurgaon",
+      "source": "Zomato",
+      "url": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/reviews",
+      "date": "4 months ago"
+    },
+    {
+      "author": "thesizzlingdiary",
+      "rating": 5,
+      "text": "The burger company has great food, pretty decor and amazing service. I tried the veg Mexican marvel burger. It had crispy nachos inside with salsa dressing. It tasted good and was filling as well. I also tried the mojito injection which was a watermelon flavoured mojito. It had a very fancy presentation. Must try! I also tried the piri piri fries which were delicious.",
+      "outlet": "Palam Vihar, Gurgaon",
+      "source": "Tripadvisor",
+      "url": "https://www.tripadvisor.in/Restaurant_Review-g297615-d20374935-Reviews-The_Burger_Company-Gurugram_Gurgaon_Gurgaon_District_Haryana.html",
+      "date": "Jul 2022"
+    },
+    {
+      "author": "MAYANK BISHT",
+      "rating": 2,
+      "text": "Cold drink missing, burger broken and cold chicken popcorn with stale taste. Very bad experience.",
+      "outlet": "Sector 31, Gurgaon",
+      "source": "Magicpin",
+      "url": "https://magicpin.in/Gurgaon/Sector-31/Restaurant/The-Burger-Company/store/557254",
+      "date": "Feb 7, 2026"
+    },
+    {
+      "author": "Aman",
+      "rating": 2,
+      "text": "The burger was cold and the taste wasn't coming that good",
+      "outlet": "Sector 45, Gurgaon",
+      "source": "Magicpin",
+      "url": "https://magicpin.in/Gurgaon/Sector-45/Restaurant/The-Burger-Company/store/1703a2c",
+      "date": "Oct 21, 2026"
+    }
+  ],
+  "popularDishes": [
+    {
+      "name": "Mr Crunchos Burger",
+      "mentions": 2,
+      "description": "Iconic burger, frequently recommended by customers"
+    },
+    {
+      "name": "Blue Lagoon / Blue Ocean Injector",
+      "mentions": 4,
+      "description": "Popular beverage injector, creative presentation, refreshing"
+    },
+    {
+      "name": "Cheesy Fries / Loaded Fries",
+      "mentions": 5,
+      "description": "Must-try side dish, crispy and flavorful"
+    },
+    {
+      "name": "Mexican Marvel Burger",
+      "mentions": 3,
+      "description": "Tangy, crunchy with salsa, nachos, crispy"
+    },
+    {
+      "name": "Veg Rockstar Burger",
+      "mentions": 4,
+      "description": "Entry-level burger, comfort food, great value"
+    },
+    {
+      "name": "Oreo Shake / Choco Oreo Milkshake",
+      "mentions": 3,
+      "description": "Popular shake flavor"
+    },
+    {
+      "name": "Peri Peri Fries",
+      "mentions": 2,
+      "description": "Spicy fries variant"
+    },
+    {
+      "name": "Watermelon Mojito Injector",
+      "mentions": 2,
+      "description": "Fancy presentation, refreshing"
+    },
+    {
+      "name": "Blueberry Lemonade",
+      "mentions": 1,
+      "description": "Popular beverage"
+    },
+    {
+      "name": "Pizza (Tandoori/Margherita)",
+      "mentions": 3,
+      "description": "Menu variety, though some quality concerns reported"
+    },
+    {
+      "name": "Veg Momos",
+      "mentions": 2,
+      "description": "Popular appetizer"
+    },
+    {
+      "name": "Waffles (Choco Oreo)",
+      "mentions": 2,
+      "description": "Dessert option"
+    },
+    {
+      "name": "Chicken Burger / Crispy Chicken Burger",
+      "mentions": 2,
+      "description": "Non-veg option"
+    },
+    {
+      "name": "Hazelnut Coffee / Hazelnut Cafe Frappe",
+      "mentions": 2,
+      "description": "Coffee specialty"
+    },
+    {
+      "name": "Korean King Burger",
+      "mentions": 1,
+      "description": "Specialty burger"
+    }
+  ],
+  "outlets": [
+    {
+      "city": "Gurgaon",
+      "area": "Sector 31",
+      "address": "15, 1st Floor, Huda Market, Sector 31, Gurgaon",
+      "phone": "+919878028469",
+      "hours": "11:00 AM - 12:00 AM",
+      "rating": 4.2,
+      "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-31/reviews"
+    },
+    {
+      "city": "Gurgaon",
+      "area": "Palam Vihar",
+      "address": "Ground Floor 11, Global Foyer, Palam Vihar, Gurgaon",
+      "phone": "+917428342083",
+      "hours": "11:00 AM - 2:00 AM",
+      "rating": 4.3,
+      "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-palam-vihar"
+    },
+    {
+      "city": "Gurgaon",
+      "area": "Sector 50",
+      "address": "G-47, Ground Floor, Baani Square, Sector 50, Gurgaon",
+      "phone": "+919311244994",
+      "hours": "11:00 AM - 12:00 AM",
+      "rating": 3.6,
+      "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-50-gurgaon/reviews"
+    },
+    {
+      "city": "Gurgaon",
+      "area": "Sector 45",
+      "address": "Shop 212, Huda Market, Garoli Khurd 106, Sector 45, Gurgaon",
+      "phone": "+919266706484",
+      "hours": "10:00 AM - 4:00 AM",
+      "rating": 3.4,
+      "sourceUrl": "https://magicpin.in/Gurgaon/Sector-45/Restaurant/The-Burger-Company/store/1703a2c"
+    },
+    {
+      "city": "Gurgaon",
+      "area": "Sector 39",
+      "address": "Plot 6, Huda Market, Urban Estate, Sector 38, Near Sector 39, Gurgaon",
+      "phone": null,
+      "hours": null,
+      "rating": 3.6,
+      "sourceUrl": "https://www.district.in/dining/ncr/the-burger-company-sector-39-gurgaon"
+    },
+    {
+      "city": "Delhi",
+      "area": "Dwarka, Sector 8",
+      "address": "RZ F-770/32, Palam Colony, Gali 12, Near Gyan Sagar Public School, Sector 8, Dwarka, New Delhi",
+      "phone": "+919555132525",
+      "hours": "12:00 AM - 4:00 AM, 5:00 PM - 12:00 AM",
+      "rating": 3.4,
+      "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-8-dwarka-new-delhi"
+    },
+    {
+      "city": "Delhi",
+      "area": "Uttam Nagar",
+      "address": "Uttam Nagar, Delhi",
+      "phone": null,
+      "hours": null,
+      "rating": 4.4,
+      "sourceUrl": "https://www.swiggy.com/city/delhi/the-burger-company-dwarka-uttam-nagar-rest1236742"
+    },
+    {
+      "city": "Noida",
+      "area": "Greater Noida",
+      "address": "Alpha II Commercial Belt, Greater Noida",
+      "phone": null,
+      "hours": null,
+      "rating": 4.1,
+      "sourceUrl": "https://www.swiggy.com/city/noida-1/the-burger-company-alpha-ii-commercial-belt-greater-noida-rest660790"
+    },
+    {
+      "city": "Noida",
+      "area": "Sector 62",
+      "address": "Sector 62, Noida",
+      "phone": null,
+      "hours": null,
+      "rating": null,
+      "sourceUrl": "https://www.zomato.com/ncr/the-burger-company-sector-62-noida"
+    },
+    {
+      "city": "Chandigarh",
+      "area": "Sector 36",
+      "address": "Booth No 158, Sector 36-D, Sector 36, Chandigarh",
+      "phone": null,
+      "hours": "Until 11:00 PM",
+      "rating": 4.5,
+      "sourceUrl": "https://www.swiggy.com/restaurants/chandigarh/sector-36/the-burger-company-514819/dineout"
+    },
+    {
+      "city": "Chandigarh",
+      "area": "Sector 8",
+      "address": "Sector 8, Chandigarh",
+      "phone": null,
+      "hours": null,
+      "rating": 4.2,
+      "sourceUrl": null
+    },
+    {
+      "city": "Pune",
+      "area": "Hinjewadi Phase 3",
+      "address": "Shop 22, VJ Happiness Street, Mulshi, Hinjewadi Phase 2, Pune",
+      "phone": null,
+      "hours": "12:15 PM - 11:00 PM",
+      "rating": 4.4,
+      "sourceUrl": "https://www.swiggy.com/city/pune/the-burger-company-hinjewadi-phase-3-rest1018819"
+    },
+    {
+      "city": "Allahabad",
+      "area": "Civil Lines",
+      "address": "Civil Lines, Allahabad",
+      "phone": null,
+      "hours": null,
+      "rating": 4.1,
+      "sourceUrl": "https://www.swiggy.com/city/allahabad/the-burger-company-rajapur-civil-lines-rest670549"
+    },
+    {
+      "city": "Faridabad",
+      "area": "Sector 79",
+      "address": "Sector 79, Faridabad",
+      "phone": null,
+      "hours": null,
+      "rating": 4.5,
+      "sourceUrl": "https://www.swiggy.com/city/faridabad/the-burger-company-sector-79-rest1300705"
+    },
+    {
+      "city": "Mumbai",
+      "area": "Kalyan",
+      "address": "Ragai Apartment, Kalyan, Mumbai",
+      "phone": null,
+      "hours": null,
+      "rating": 3.5,
+      "sourceUrl": "https://www.swiggy.com/city/mumbai/the-burger-company-ragai-apartment-kalyan-rest921781"
+    },
+    {
+      "city": "Chennai",
+      "area": "Thyagaraya Nagar",
+      "address": "Thyagaraya Nagar, Chennai",
+      "phone": null,
+      "hours": null,
+      "rating": 4.4,
+      "sourceUrl": "https://www.swiggy.com/city/chennai/the-burger-company-thyagaraya-nagar-rest611639"
+    }
+  ],
+  "metadata": {
+    "brand": "The Burger Company",
+    "foundedYear": 2018,
+    "founder": "Neelam Singh",
+    "tagline": "Grab the goodness!",
+    "totalOutlets": "150+",
+    "citiesCovered": "50+",
+    "cuisines": ["Burger", "Pizza", "Pasta", "Wraps", "Waffles", "Coffee"],
+    "businessModel": "QSR cum Casual Dining",
+    "headQuarter": "Global Foyer, Palam Vihar, Gurgaon, Haryana",
+    "registeredAddress": "Plot No.379 & 380, Sector - 29, Near IFFCO Chowk Metro Station, Gurugram, Haryana-122001",
+    "dataCollectionDate": "December 20, 2026"
+  }
+}

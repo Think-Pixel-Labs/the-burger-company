@@ -18,54 +18,83 @@
     stats: [
       { value: 100, suffix: '+', label: 'Outlets Nationwide' },
       { value: 40, suffix: '+', label: 'Cities Served' },
-      { value: 15, suffix: 'L+', label: 'Orders Delivered' },
+      { value: 72, suffix: '', label: 'Items On The Menu' },
+    ],
+    ratings: [
+      { platform: 'Zomato', outlet: 'Sector 31, Gurugram', score: 4.2, count: 458 },
+      { platform: 'Magicpin', outlet: 'Sector 31, Gurugram', score: 4.2, count: 3433 },
+      { platform: 'Swiggy', outlet: 'Hinjewadi, Pune', score: 4.4, count: 526 },
     ],
     reviews: [
       {
         author: 'Kuldeep Ahuja',
-        tag: 'Beverages & Burgers',
-        quote:
-          'Best burgers in town. Food is super delicious and presentation is incredible. Injectors among beverages are a must try.',
+        source: 'Google',
+        outlet: 'Official website',
+        quote: 'Best burgers in town. Food is super delicious and their food presentation is incredible. Injectors among beverages are must try. Can’t beat burger company in taste.',
       },
       {
-        author: 'Yukta Mahajan',
-        tag: 'Crunchos Lover',
-        quote:
-          'A great place to eat at best prices. Loved the Crunchos and received my order within a few minutes.',
+        author: 'Aakriti Chandna',
+        source: 'Zomato',
+        outlet: 'Sector 31, Gurugram',
+        quote: 'Loved their Mr Crunchos Burger, oreo shake, blue lagoon injector and their fries the most. The food was excellent and so was the ambience!',
       },
       {
         author: 'Neelam Kohli',
-        tag: 'Dwarka Outlet',
-        quote:
-          'The food was amazing and the whole place has great vibes. Must try their thick shakes and coolers.',
+        source: 'Google',
+        outlet: 'Dwarka, Delhi',
+        quote: 'The food was amazing and the whole place is vibing. Must try their shakes and coolers.. Yummiest. The best burger in Dwarka.',
+      },
+      {
+        author: 'Sonali',
+        source: 'District',
+        outlet: 'Sector 31, Gurugram',
+        quote: 'Great place with nice vibes! The pizza and loaded fries were very good. Lots of board games to play while waiting for your food, making it a fun spot to hang out.',
+      },
+      {
+        author: 'Yukta Mahajan',
+        source: 'Google',
+        outlet: 'Official website',
+        quote: 'A beautiful place to eat at best prices. Loved the Crunchos. Received my order within few minutes.',
+      },
+      {
+        author: 'thesizzlingdiary',
+        source: 'Tripadvisor',
+        outlet: 'Palam Vihar, Gurugram',
+        quote: 'Great food, pretty decor and amazing service. I tried the veg Mexican marvel burger — crispy nachos inside with salsa dressing. The watermelon injector had a very fancy presentation. Must try!',
       },
       {
         author: 'Niharika Singh',
-        tag: 'Non-Veg Fan',
-        quote:
-          'Non-veg burgers from this place are amazing — easily one of the best burger spots around. A must try.',
+        source: 'Google',
+        outlet: 'Dwarka, Delhi',
+        quote: 'Non Veg Burgers from this place are amazing.. one of the best burgers in Dwarka. A must try!',
+      },
+      {
+        author: 'Kartavya',
+        source: 'District',
+        outlet: 'Sector 31, Gurugram',
+        quote: 'Food is amazing and loved the ambience here. Must try are cheesy fries and blueberry lemonade.',
       },
     ],
   };
 
   const categories = [
-    { id: 'veg-burgers', label: 'Veg Burgers', image: 'assets/burger-classic.png', allowsAddOns: true, mealEligible: true },
-    { id: 'non-veg-burgers', label: 'Non-Veg Burgers', image: 'assets/hero-burger.png', allowsAddOns: true, mealEligible: true },
-    { id: 'crunchos', label: 'Crunchos', image: 'assets/crunchos.png', allowsAddOns: true, mealEligible: true },
-    { id: 'meal-boxes', label: 'Meal Boxes', image: 'assets/meal-box.png', allowsAddOns: false, mealEligible: false },
-    { id: 'fries', label: 'Fries', image: 'assets/meal-box.png', allowsAddOns: true, mealEligible: false },
-    { id: 'appetizers', label: 'Appetizers', image: 'assets/wings.png', allowsAddOns: true, mealEligible: false },
-    { id: 'pizza', label: 'Pizza', image: 'assets/pizza.png', allowsAddOns: true, mealEligible: false },
-    { id: 'fried-chicken', label: 'Fried Chicken', image: 'assets/wings.png', allowsAddOns: true, mealEligible: false },
-    { id: 'pasta', label: 'Pasta', image: 'assets/pasta.png', allowsAddOns: true, mealEligible: false },
-    { id: 'rice-bowls', label: 'Rice Bowls', image: 'assets/rice-bowl.png', allowsAddOns: true, mealEligible: false },
-    { id: 'coolers', label: 'Coolers', image: 'assets/mojito.png', allowsAddOns: false, mealEligible: false },
-    { id: 'cold-coffee', label: 'Cold Coffee', image: 'assets/cold-coffee.png', allowsAddOns: false, mealEligible: false },
-    { id: 'injectors', label: 'Injectors', image: 'assets/mojito.png', allowsAddOns: false, mealEligible: false },
-    { id: 'milkshakes', label: 'Milkshakes', image: 'assets/milkshake.png', allowsAddOns: false, mealEligible: false },
-    { id: 'hot-beverages', label: 'Hot Beverages', image: 'assets/cold-coffee.png', allowsAddOns: false, mealEligible: false },
-    { id: 'desserts', label: 'Desserts', image: 'assets/waffle.png', allowsAddOns: false, mealEligible: false },
-    { id: 'add-ons', label: 'Add-Ons', image: 'assets/meal-box.png', allowsAddOns: false, mealEligible: false },
+    { id: 'veg-burgers', label: 'Veg Burgers', image: 'assets/menu/veg-rockstar.webp', allowsAddOns: true, mealEligible: true },
+    { id: 'non-veg-burgers', label: 'Non-Veg Burgers', image: 'assets/menu/messy-mutton.webp', allowsAddOns: true, mealEligible: true },
+    { id: 'crunchos', label: 'Crunchos', image: 'assets/menu/beltbuster-crunchos.webp', allowsAddOns: true, mealEligible: true },
+    { id: 'meal-boxes', label: 'Meal Boxes', image: 'assets/menu/chicken-meal-box.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'fries', label: 'Fries', image: 'assets/menu/tbc-cheese-loaded-fries.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'appetizers', label: 'Appetizers', image: 'assets/menu/chicken-nuggets.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'pizza', label: 'Pizza', image: 'assets/menu/peppy-paneer-pizza.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'fried-chicken', label: 'Fried Chicken', image: 'assets/menu/chicken-wings.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'pasta', label: 'Pasta', image: 'assets/menu/pink-sauce-pasta.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'rice-bowls', label: 'Rice Bowls', image: 'assets/menu/chicken-rice-bowl.webp', allowsAddOns: true, mealEligible: false },
+    { id: 'coolers', label: 'Coolers', image: 'assets/menu/virgin-mojito.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'cold-coffee', label: 'Cold Coffee', image: 'assets/menu/classic-cold-coffee.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'injectors', label: 'Injectors', image: 'assets/menu/blue-ocean-injector.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'milkshakes', label: 'Milkshakes', image: 'assets/menu/choco-oreo-milkshake.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'hot-beverages', label: 'Hot Beverages', image: 'assets/menu/masala-chai.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'desserts', label: 'Desserts', image: 'assets/menu/nutella-waffle.webp', allowsAddOns: false, mealEligible: false },
+    { id: 'add-ons', label: 'Add-Ons', image: 'assets/menu/tandoori-dip.webp', allowsAddOns: false, mealEligible: false },
   ];
 
   const addOns = [
@@ -91,7 +120,7 @@
       bestseller: Boolean(raw.bestseller),
       mealEligible: raw.mealEligible !== undefined ? raw.mealEligible : cat.mealEligible,
       allowsAddOns: raw.allowsAddOns !== undefined ? raw.allowsAddOns : cat.allowsAddOns,
-      image: raw.image || cat.image,
+      image: raw.image || `assets/menu/${raw.id}.webp`,
       description: raw.description,
       ...(raw.variants ? { variants: raw.variants } : {}),
     };
@@ -107,7 +136,6 @@
       diet: 'veg',
       isNew: true,
       bestseller: true,
-      image: 'assets/burger-classic.png',
       description: 'Crispy golden veg patty with fresh crunch and signature TBC sauce at a pocket-friendly price.',
     }),
     defineItem({
@@ -168,6 +196,7 @@
       categoryId: 'veg-burgers',
       price: 149,
       diet: 'veg',
+      bestseller: true,
       description: 'Zesty Tex-Mex patty stacked with jalapenos, tangy salsa notes, and creamy chipotle mayo.',
     }),
     defineItem({
@@ -178,7 +207,6 @@
       diet: 'veg',
       spice: 3,
       bestseller: true,
-      image: 'assets/burger-classic.png',
       description: 'India’s notorious triple-chili challenge glazed with Assam Bhut Jolokia ghost pepper sauce.',
     }),
     defineItem({
@@ -267,6 +295,7 @@
       categoryId: 'non-veg-burgers',
       price: 199,
       diet: 'non-veg',
+      bestseller: true,
       description: 'Rich, juicy spiced mutton patty generously drizzled with smoky signature burger sauce.',
     }),
 
@@ -277,7 +306,7 @@
       categoryId: 'crunchos',
       price: 179,
       diet: 'non-veg',
-      image: 'assets/crunchos.png',
+      bestseller: true,
       description: 'Extra-crunchy fried chicken patty engineered for maximum shatter in every bite.',
     }),
     defineItem({
@@ -287,7 +316,6 @@
       price: 189,
       diet: 'non-veg',
       bestseller: true,
-      image: 'assets/crunchos.png',
       description: 'Our iconic ultra-crispy fried chicken burger loaded with melted cheese and signature sauce.',
     }),
     defineItem({
@@ -297,7 +325,6 @@
       price: 269,
       diet: 'non-veg',
       bestseller: true,
-      image: 'assets/hero-burger.png',
       description: 'Towering double fried-chicken crunchos feast stacked with jalapenos and double sauce.',
     }),
 
@@ -351,6 +378,7 @@
       categoryId: 'fries',
       price: 159,
       diet: 'veg',
+      bestseller: true,
       description: 'Famous TBC jar fries drenched in warm liquid cheese and zesty seasoning.',
     }),
 
@@ -479,7 +507,7 @@
       description: 'Penne tossed in velvety garlic-herb Alfredo cream sauce with herbs and cheese.',
       variants: [
         { id: 'veg', label: 'Veg', price: 219, diet: 'veg' },
-        { id: 'non-veg', label: 'Non-Veg (Chicken)', price: 249, diet: 'non-veg' },
+        { id: 'non-veg', label: 'Non-Veg (Chicken)', price: 249, diet: 'non-veg', image: 'assets/menu/white-sauce-pasta-chicken.webp' },
       ],
     }),
     defineItem({
@@ -492,7 +520,7 @@
       description: 'Balanced creamy rose sauce blending tangy tomato marinara with rich cream and herbs.',
       variants: [
         { id: 'veg', label: 'Veg', price: 219, diet: 'veg' },
-        { id: 'non-veg', label: 'Non-Veg (Chicken)', price: 249, diet: 'non-veg' },
+        { id: 'non-veg', label: 'Non-Veg (Chicken)', price: 249, diet: 'non-veg', image: 'assets/menu/pink-sauce-pasta-chicken.webp' },
       ],
     }),
 
@@ -632,6 +660,7 @@
       categoryId: 'milkshakes',
       price: 189,
       diet: 'veg',
+      bestseller: true,
       description: 'Decadent chocolate thick shake crushed with crunchy Oreo cookie bits.',
     }),
     defineItem({
@@ -709,6 +738,7 @@
       categoryId: 'desserts',
       price: 249,
       diet: 'veg',
+      bestseller: true,
       description: 'Indulgent golden waffle drenched generously in smooth hazelnut Nutella.',
     }),
 
