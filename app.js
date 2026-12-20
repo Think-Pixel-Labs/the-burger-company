@@ -41,6 +41,7 @@
     lastFocusedEl: null,
     receiptOrder: null,
     city: 'All',
+    outletQuery: '',
     frFormat: null,
   };
 
@@ -72,6 +73,13 @@
     reviewsGrid: $('reviews-grid'),
     cityChips: $('city-chips'),
     outletGrid: $('outlet-grid'),
+    outletSearch: $('outlet-search'),
+    outletSearchClear: $('outlet-search-clear'),
+    outCount: $('out-count'),
+    outEmpty: $('out-empty'),
+    outReset: $('out-reset'),
+    video: $('video'),
+    frFormat: $('fr-format'),
     frTabs: $('fr-tabs'),
     frPanel: $('fr-panel'),
     franchiseForm: $('franchise-form'),
@@ -162,8 +170,15 @@
     return svg;
   }
 
-  function makeSafeImg(src, alt) {
+  // Menu photos ship at 640w plus a 360w variant; the browser picks via srcset/sizes.
+  const CARD_SIZES = '(max-width: 640px) 120px, 300px';
+  function makeSafeImg(src, alt, sizes = CARD_SIZES) {
     const img = document.createElement('img');
+    const m = /^(assets\/menu\/[\w-]+)\.webp$/.exec(src);
+    if (m) {
+      img.srcset = `${m[1]}-360.webp 360w, ${src} 640w`;
+      img.sizes = sizes;
+    }
     img.src = src;
     img.alt = alt;
     img.width = 640;
@@ -172,6 +187,7 @@
     img.decoding = 'async';
     img.addEventListener('error', function onErr() {
       img.removeEventListener('error', onErr);
+      img.removeAttribute('srcset');
       img.src = FALLBACK_SVG;
     });
     return img;
@@ -382,7 +398,7 @@
       tile.href = `menu.html?category=${encodeURIComponent(cat.id)}`;
       tile.setAttribute('data-reveal', '');
       tile.style.setProperty('--d', String(k % 6));
-      tile.appendChild(makeSafeImg(cat.image, ''));
+      tile.appendChild(makeSafeImg(cat.image, '', '(max-width: 640px) 45vw, 180px'));
       const go = el('span', 'cat-go');
       go.setAttribute('aria-hidden', 'true');
       go.appendChild(svgUse('icon-arrow-up-right', 'icon icon-xs'));
@@ -429,21 +445,31 @@
     }
   }
 
+  function mapsUrl(o) {
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`The Burger Company ${o.area} ${o.city}`)}`;
+  }
+
+  function matchOutlets(city) {
+    const q = state.outletQuery.trim().toLowerCase();
+    return SITE.outlets.filter((o) => (city === 'All' || o.city === city) && (!q || `${o.city} ${o.area} ${o.address}`.toLowerCase().includes(q)));
+  }
+
   function renderOutlets() {
     if (!dom.outletGrid) return;
     const cities = ['All', ...new Set(SITE.outlets.map((o) => o.city))];
     dom.cityChips.replaceChildren();
     for (const c of cities) {
-      const b = el('button', 'city-chip', c);
+      const b = el('button', 'city-chip', `${c} ${matchOutlets(c).length}`);
       b.type = 'button';
       b.setAttribute('aria-pressed', String(state.city === c));
       b.addEventListener('click', () => { state.city = c; renderOutlets(); });
       dom.cityChips.appendChild(b);
     }
+    const list = matchOutlets(state.city);
     dom.outletGrid.replaceChildren();
-    SITE.outlets.filter((o) => state.city === 'All' || o.city === state.city).forEach((o, i) => {
+    list.forEach((o, i) => {
       const card = el('article', 'outlet');
-      card.style.animationDelay = `${i * 40}ms`;
+      card.style.animationDelay = `${Math.min(i, 12) * 40}ms`;
       card.appendChild(el('span', 'city', o.city));
       card.appendChild(el('h3', 'display', o.area));
       card.appendChild(el('address', '', o.address + (o.note ? ` · ${o.note}` : '')));
@@ -451,20 +477,32 @@
       if (o.rating) {
         const rate = el('span', 'rate');
         rate.appendChild(svgUse('icon-star', 'icon'));
-        rate.appendChild(document.createTextNode(`${o.rating.toFixed(1)}`));
+        rate.appendChild(document.createTextNode(o.rating.toFixed(1)));
         const sub = el('span', '', ` · ${o.ratingSrc}`);
         sub.style.cssText = 'font-weight:500;color:var(--muted);font-size:.8rem';
         rate.appendChild(sub);
         foot.appendChild(rate);
-      } else foot.appendChild(el('span', '', ''));
-      const a = el('a');
-      a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
-      a.appendChild(document.createTextNode(`On ${o.via}`));
-      a.appendChild(svgUse('icon-arrow-up-right', 'icon icon-xs'));
-      foot.appendChild(a);
+      } else foot.appendChild(el('span', ''));
+      const links = el('div', 'links');
+      const listing = el('a');
+      listing.href = o.url; listing.target = '_blank'; listing.rel = 'noopener';
+      listing.setAttribute('aria-label', `${o.area}, ${o.city} on ${o.via} (opens in a new tab)`);
+      listing.appendChild(document.createTextNode(o.via));
+      listing.appendChild(svgUse('icon-arrow-up-right', 'icon icon-xs'));
+      const map = el('a', 'map-link');
+      map.href = mapsUrl(o); map.target = '_blank'; map.rel = 'noopener';
+      map.setAttribute('aria-label', `${o.area}, ${o.city} on Google Maps (opens in a new tab)`);
+      map.appendChild(svgUse('icon-map-pin', 'icon icon-xs'));
+      map.appendChild(document.createTextNode('Maps'));
+      links.append(listing, map);
+      foot.appendChild(links);
       card.appendChild(foot);
       dom.outletGrid.appendChild(card);
     });
+    if (dom.outCount) {
+      dom.outCount.replaceChildren(document.createTextNode('Showing '), el('b', '', list.length), document.createTextNode(` of ${SITE.outlets.length} listed outlets`));
+    }
+    if (dom.outEmpty) dom.outEmpty.hidden = list.length > 0;
   }
 
   function renderFranchise() {
@@ -502,6 +540,7 @@
       grid.appendChild(s);
     }
     dom.frPanel.appendChild(grid);
+    if (f.includes) dom.frPanel.appendChild(el('p', 'fr-includes', f.includes));
     const src = el('p', 'fine');
     src.appendChild(document.createTextNode('Source: '));
     const a = el('a', '', f.src);
@@ -548,7 +587,7 @@
       const btn = el('button', 'cat-pill');
       btn.type = 'button';
       btn.dataset.category = cat.id;
-      btn.appendChild(makeSafeImg(cat.image, ''));
+      btn.appendChild(makeSafeImg(cat.image, '', '48px'));
       btn.appendChild(document.createTextNode(cat.label + ' '));
       btn.appendChild(el('small', '', String(count)));
       btn.addEventListener('click', () => scrollToCategory(cat.id));
@@ -608,7 +647,7 @@
       sec.dataset.cat = cat.id;
       sec.setAttribute('aria-labelledby', `h-${cat.id}`);
       const head = el('header', 'msec-head');
-      head.appendChild(makeSafeImg(cat.image, ''));
+      head.appendChild(makeSafeImg(cat.image, '', '100px'));
       const t = el('div');
       const h = el('h2', 'display', cat.label);
       h.id = `h-${cat.id}`;
@@ -676,6 +715,7 @@
     const totals = LOGIC.calculateCartTotals(state.cart, DATA);
     dom.headerCartCount.textContent = String(totals.itemCount);
     dom.headerCartTotal.textContent = LOGIC.formatINR(totals.subtotal);
+    dom.cartTrigger.setAttribute('aria-label', `Bag ${totals.itemCount} ${LOGIC.formatINR(totals.subtotal)}, open order bag`);
 
     dom.mobileBagBar.hidden = totals.itemCount === 0;
     document.body.classList.toggle('has-bag', totals.itemCount > 0);
@@ -1095,7 +1135,8 @@
     }
 
     dom.franchiseSuccess.hidden = false;
-    dom.franchiseSuccess.textContent = `Demo enquiry captured for ${result.normalized.name} (${result.normalized.city}). Real enquiries: ${DATA.brand.phone}.`;
+    const fmt = dom.frFormat && dom.frFormat.value ? ` · ${dom.frFormat.value}` : '';
+    dom.franchiseSuccess.textContent = `Demo enquiry captured for ${result.normalized.name} (${result.normalized.city}${fmt}). Real enquiries: ${DATA.brand.phone}.`;
     dom.franchiseForm.reset();
   }
 
@@ -1176,6 +1217,45 @@
       const open = e.target.closest('[data-open-item]');
       if (open) openCustomizer(open.dataset.openItem, open);
     });
+
+    // Outlet search
+    if (dom.outletSearch) {
+      let t = 0;
+      dom.outletSearch.addEventListener('input', () => {
+        state.outletQuery = dom.outletSearch.value;
+        dom.outletSearchClear.hidden = state.outletQuery.length === 0;
+        clearTimeout(t);
+        t = setTimeout(renderOutlets, 90);
+      });
+      dom.outletSearchClear.addEventListener('click', () => {
+        state.outletQuery = '';
+        dom.outletSearch.value = '';
+        dom.outletSearchClear.hidden = true;
+        renderOutlets();
+        dom.outletSearch.focus();
+      });
+      dom.outReset.addEventListener('click', () => {
+        state.outletQuery = ''; state.city = 'All';
+        dom.outletSearch.value = ''; dom.outletSearchClear.hidden = true;
+        renderOutlets();
+      });
+    }
+
+    // Video facade: load the YouTube player only on click (no third-party requests until then)
+    if (dom.video) {
+      const play = dom.video.querySelector('.video-play');
+      play.addEventListener('click', (e) => {
+        e.preventDefault();
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${dom.video.dataset.videoId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        f.title = dom.video.dataset.videoTitle;
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        f.allowFullscreen = true;
+        f.referrerPolicy = 'strict-origin-when-cross-origin';
+        dom.video.replaceChildren(f);
+        f.focus();
+      });
+    }
 
     // Customizer modal
     dom.customizerClose.addEventListener('click', closeCustomizer);
@@ -1274,6 +1354,10 @@
   }
   renderRatings();
   renderReviews();
+  if (dom.outletSearch) {
+    const q = new URLSearchParams(window.location.search).get('q');
+    if (q) { state.outletQuery = q.slice(0, 60); dom.outletSearch.value = state.outletQuery; dom.outletSearchClear.hidden = false; }
+  }
   renderOutlets();
   renderFranchise();
   syncDiningModeUI();

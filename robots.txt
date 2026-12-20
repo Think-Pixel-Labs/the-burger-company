@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://think-pixel-labs.github.io/the-burger-company/sitemap.xml

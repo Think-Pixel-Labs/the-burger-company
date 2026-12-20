@@ -1,0 +1,39 @@
+
+/* ---------- fx helpers ---------- */
+.is-tilting { transition: transform .12s linear !important; transition-delay: 0s !important; will-change: transform; }
+@media (hover: none) { .dish:hover .dish-media img { transform: none; } }
+
+/* menu bar on phones: only the category rail stays pinned */
+@media (max-width: 720px) {
+  .view-toggle { display: none; }
+  .menu-bar { display: contents; }
+  .menu-bar-inner { padding-block: 12px 6px; background: var(--cream); width: 100%; margin: 0; padding-inline: var(--pad); }
+  .filter-chips-group { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
+  .filter-chips-group::-webkit-scrollbar { display: none; }
+  .filter-chips-group > * { flex: none; }
+  .cat-rail-wrap { position: sticky; top: var(--header-h); z-index: 80; background: rgba(255,253,245,.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .msec { scroll-margin-top: calc(var(--header-h) + 76px); }
+}
+
+/* phones: get the food above the fold */
+@media (max-width: 560px) {
+  .hero { padding-top: 20px; }
+  .hero-eyebrow { font-size: .78rem; padding: 6px 12px 6px 10px; margin-bottom: 14px; }
+  .hero-lead { margin-top: 16px; font-size: 1rem; }
+  .hero-ctas { flex-wrap: nowrap; gap: 8px; margin-top: 20px; }
+  .hero-ctas .btn { flex: 1; padding-inline: 14px; min-height: 52px; font-size: 1.05rem; }
+  .hero-ctas .btn .icon { display: none; }
+  .hero-proof { margin-top: 18px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: calc(-1 * var(--pad)); padding-right: var(--pad); }
+  .hero-proof::-webkit-scrollbar { display: none; }
+  .hero-proof .chip { flex: none; padding: 6px 12px; font-size: .8rem; }
+  .hero-stage { margin-top: 6px; }
+}
+
+/* meal-deal band on yellow */
+.deal.on-yellow .deal-price { color: var(--ink); text-shadow: 6px 6px 0 rgba(255,255,255,.55); }
+.deal.on-yellow .deal-price small { color: var(--ink); }
+.deal.on-yellow .deal-copy p { color: rgba(20,18,16,.82); }
+
+/* reserve space before JS renders the lists: avoids layout shift when the footer is already in view */
+#menu-sections { min-height: 110vh; }
+.outlet-grid { min-height: 60vh; }

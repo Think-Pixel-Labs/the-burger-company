@@ -1,0 +1,148 @@
+  <!-- Mobile Sticky Bag Bar -->
+  <div class="mobile-bag-bar" id="mobile-bag-bar" hidden>
+    <div class="mobile-bag-info">
+      <strong id="mobile-bag-count">0 items</strong>
+      <span id="mobile-bag-total">₹0 incl. GST</span>
+    </div>
+    <button class="btn btn-primary" id="mobile-bag-open" type="button">
+      <span>View Bag</span>
+      <svg class="icon icon-xs" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+    </button>
+  </div>
+
+  <!-- Customization Modal -->
+  <div class="overlay" id="customizer-overlay" hidden>
+    <div class="modal-card" id="customizer-modal" role="dialog" aria-modal="true" aria-labelledby="customizer-title">
+      <button class="modal-close" id="customizer-close" type="button" aria-label="Close customizer">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+      <div class="cz-hero"><img id="customizer-image" src="assets/menu/veg-rockstar.webp" alt="" width="360" height="360" /></div>
+      <div class="cz-main">
+        <div class="cz-head">
+          <div class="customizer-badges" id="customizer-badges"></div>
+          <h2 id="customizer-title">Item Name</h2>
+          <p id="customizer-desc">Description</p>
+        </div>
+        <div class="customizer-body" id="customizer-body">
+          <fieldset class="opt-group" id="variant-group" hidden>
+            <legend>Choose option</legend>
+            <div class="opt-list" id="variant-options"></div>
+          </fieldset>
+          <fieldset class="opt-group" id="meal-group" hidden>
+            <legend>Make it a meal</legend>
+            <label class="opt-card opt-card-highlight">
+              <input type="checkbox" id="meal-checkbox" />
+              <span class="opt-card-copy"><strong>Add Golden Fries + Chilled Coke</strong><span>Turn any burger into a full meal</span></span>
+              <span class="opt-card-price">+₹89</span>
+            </label>
+          </fieldset>
+          <fieldset class="opt-group" id="addons-group" hidden>
+            <legend>Add-ons &amp; dips</legend>
+            <div class="opt-list" id="addon-options"></div>
+          </fieldset>
+        </div>
+        <div class="customizer-footer">
+          <div class="qty-stepper" aria-label="Quantity">
+            <button type="button" id="customizer-qty-dec" aria-label="Decrease quantity"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-minus"></use></svg></button>
+            <span id="customizer-qty" aria-live="polite">1</span>
+            <button type="button" id="customizer-qty-inc" aria-label="Increase quantity"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-plus"></use></svg></button>
+          </div>
+          <button class="btn btn-add-confirm" id="customizer-add-btn" type="button">Add to Bag — ₹0</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <div class="overlay overlay-drawer" id="cart-overlay" hidden>
+    <aside class="drawer-panel" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-header">
+        <div>
+          <h2 class="display" id="drawer-title">Your Order Bag</h2>
+          <p class="drawer-sub" id="drawer-subtitle">Prices exclude 5% GST</p>
+        </div>
+        <button class="modal-close" id="cart-close" type="button" aria-label="Close order bag"><svg class="icon" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+      </div>
+
+      <div class="drawer-scroll" id="cart-view">
+        <div class="empty-cart" id="cart-empty">
+          <div class="empty-icon" aria-hidden="true"><svg class="icon icon-lg"><use href="#icon-bag"></use></svg></div>
+          <h3 class="display">Your bag is empty</h3>
+          <p>Start with a ₹49 Veg Rockstar, a fiery Ghost Rider or a Blue Ocean Injector.</p>
+          <button class="btn btn-primary" id="cart-browse-btn" type="button">Browse Menu</button>
+        </div>
+
+        <div id="cart-filled" hidden>
+          <div class="dining-modes" id="dining-modes" role="group" aria-label="Dining mode">
+            <button class="mode-btn is-active" type="button" data-mode="delivery" aria-pressed="true"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-delivery"></use></svg><span>Delivery</span></button>
+            <button class="mode-btn" type="button" data-mode="takeaway" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-store"></use></svg><span>Takeaway</span></button>
+            <button class="mode-btn" type="button" data-mode="dine-in" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-utensils"></use></svg><span>Dine-In</span></button>
+          </div>
+
+          <div class="cart-lines-head">
+            <span id="cart-lines-label">0 items</span>
+            <button class="text-btn-danger" id="clear-cart-btn" type="button">Clear bag</button>
+          </div>
+          <div class="cart-items" id="cart-items"></div>
+
+          <div class="bill-summary" id="cart-summary">
+            <div class="bill-row"><span>Item subtotal</span><span id="bill-subtotal">₹0</span></div>
+            <div class="bill-row"><span>GST (5%)</span><span id="bill-gst">₹0</span></div>
+            <div class="bill-row bill-total"><span>Grand total</span><span id="bill-total">₹0</span></div>
+          </div>
+
+          <form class="checkout-form" id="checkout-form" novalidate>
+            <h3 class="display">Your details <span class="demo-chip">DEMO CHECKOUT</span></h3>
+            <div class="form-error-summary" id="checkout-error-summary" role="alert" tabindex="-1" hidden></div>
+            <div class="form-field">
+              <label for="co-name">Full name</label>
+              <input id="co-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" aria-describedby="co-name-error" required />
+              <span class="field-error" id="co-name-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="co-phone">Mobile number</label>
+              <input id="co-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit Indian number" aria-describedby="co-phone-error" required />
+              <span class="field-error" id="co-phone-error" role="alert"></span>
+            </div>
+            <div class="form-field" id="co-address-group">
+              <label for="co-address" id="co-address-label">Delivery address</label>
+              <textarea id="co-address" name="address" rows="2" placeholder="Flat / street / sector / landmark" aria-describedby="co-address-error"></textarea>
+              <span class="field-error" id="co-address-error" role="alert"></span>
+            </div>
+            <fieldset class="pay-group">
+              <legend>Payment mode (demo only)</legend>
+              <div class="pay-options">
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="upi" checked /><span>UPI</span></label>
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="card" /><span>Card</span></label>
+                <label class="pay-pill"><input type="radio" name="paymentMethod" value="cash" /><span>Cash</span></label>
+              </div>
+              <span class="field-error" id="co-payment-error" role="alert"></span>
+            </fieldset>
+            <button class="btn btn-primary btn-lg btn-full" id="place-order-btn" type="submit">Place Demo Order — ₹0</button>
+            <p class="checkout-note">No real payment is processed. You get an instant printable receipt.</p>
+          </form>
+        </div>
+      </div>
+
+      <div class="drawer-scroll receipt-view" id="receipt-view" hidden>
+        <div class="receipt-hero">
+          <div class="receipt-check" aria-hidden="true"><svg class="icon"><use href="#icon-check"></use></svg></div>
+          <h3 class="display">Order confirmed (demo)</h3>
+          <p class="receipt-id" id="receipt-order-id">#TBC-0000</p>
+          <p class="receipt-meta" id="receipt-meta"></p>
+        </div>
+        <div class="receipt-card">
+          <div class="receipt-customer" id="receipt-customer"></div>
+          <div class="receipt-items" id="receipt-items"></div>
+          <div class="bill-summary" id="receipt-totals"></div>
+        </div>
+        <div class="receipt-actions">
+          <button class="btn btn-outline-dark btn-full" id="receipt-print-btn" type="button"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-printer"></use></svg><span>Print receipt</span></button>
+          <button class="btn btn-primary btn-full" id="receipt-new-btn" type="button">Start new order</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+

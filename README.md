@@ -1,50 +1,46 @@
 # The Burger Company: redesign and interactive menu
 
-Concept redesign of [The Burger Company](https://theburgercompany.co/), built in plain HTML, CSS and vanilla JS. No build step, no dependencies.
+Concept redesign of [The Burger Company](https://theburgercompany.co/), built in plain HTML, CSS and vanilla JS. No runtime dependencies. Unofficial: not affiliated with the brand.
 
 **Live demo:** https://think-pixel-labs.github.io/the-burger-company/
 
-## What's here
+## Pages
 
 | Page | What it does |
 | --- | --- |
-| `index.html` | Hero with floating dishes, price tapes, why-TBC bento, fan-favourite rail, 17 category tiles, Crunchos and Injectors spotlights, +₹89 meal deal, store experience, founder story and timeline, numbers, real guest reviews, press, outlet finder, franchise formats and enquiry form, FAQ |
-| `menu.html` | The photo menu turned into an interactive one: all 72 dishes across 17 categories with prices, search, Veg / Non-Veg, Spicy and New filters, sticky category rail with scroll-spy, card and compact views, deep links such as `menu.html?category=injectors` |
+| `index.html` | Hero, why-TBC, fan favourites, 17 category tiles, Crunchos and Injectors, +₹89 meal deal, founder teaser, guest reviews, outlet and franchise teasers, FAQ |
+| `menu.html` | The photo menu made interactive: 72 dishes in 17 categories with prices, search, Veg / Non-Veg / Spicy / New filters, category rail with scroll-spy, card and list views, deep links like `menu.html?category=injectors` |
+| `about.html` | Founder Neelam Singh and co-founder Nitesh Dhankhar, the Curly Tales interview (click-to-load embed), timeline, Bruno, values, press |
+| `outlets.html` | Searchable outlet finder with city filters, ratings, delivery and map links |
+| `franchise.html` | TBC PICO, Takeaway, Signature and Premium formats, side-by-side table, support pillars, enquiry form, FAQ |
+| `404.html` | Friendly not-found page for GitHub Pages |
 
-Ordering is a local demo: customiser (meal +₹89, sizes, dips), bag saved in `localStorage` and shared across pages, Delivery / Takeaway / Dine-In, 5% GST, validated checkout and a printable `#TBC-XXXX` receipt. Nothing is sent anywhere.
+Ordering is a local demo: customiser (meal +₹89, sizes, dips), bag saved in `localStorage` and shared across pages, Delivery / Takeaway / Dine-In, 5% GST, validated checkout and a printable receipt. Nothing is sent anywhere.
 
-## Design
+## Engineering notes
 
-- Brand tokens come from the logo: yellow `#FBCB14`, ink `#141210`, cream `#FFFDF5`, red `#E52020`. Type is Barlow Condensed for display and Barlow for text.
-- Motion (in `fx.js`): scroll reveals, line-by-line headline reveal, count-up numbers, hero parallax, card tilt, magnetic buttons, scroll progress, hide-on-scroll header, fly-to-bag. All of it is skipped under `prefers-reduced-motion`; tilt, magnetic and parallax also need a fine pointer.
-- Responsive: fluid from 360px up to 1920px. Phones get a full-screen nav, horizontal dish cards, swipe rails for press and outlets, a bottom-sheet customiser and a pinned bag bar.
-- Images are the brand's own transparent cut-outs, served as WebP at 640px (about 2.7 MB for the whole `assets/` folder).
+- **Source and output.** Edit `src/` (CSS partials, page fragments, shared partials) and run `python3 tools/build.py`. It bundles `styles.css`, writes every page plus `sitemap.xml`, `robots.txt` and `site.webmanifest`, adds cache-busting hashes and generates JSON-LD. Output is committed because GitHub Pages serves the repo root.
+- **SEO.** Per-page title, description, canonical, Open Graph and Twitter cards; Organization, AboutPage, Person, VideoObject, ItemList, Menu, FAQPage and BreadcrumbList structured data; sitemap and robots.
+- **Performance.** Self-hosted Barlow fonts (latin and latin-ext, so the ₹ sign is covered) with preloads, WebP images with 360w and 640w `srcset`, width and height on every image, space reserved for JS-rendered lists, deferred scripts, no third-party requests until you press play on the video.
+- **Accessibility.** Skip link, landmarks, one `h1` per page, labelled controls, visible focus, focus trap in dialogs, `prefers-reduced-motion` honoured, 44px touch targets.
+- **Security.** Content-Security-Policy and referrer policy via `<meta>`, `rel="noopener"` on external links, privacy-friendly `youtube-nocookie.com` embed.
+- **Motion.** Scroll reveals, headline line reveal, count-ups, hero parallax, card tilt, magnetic buttons, fly-to-bag, cross-page view transitions where the browser supports them.
+- **Lighthouse (mobile, throttled, served with gzip):** performance 90 to 98, accessibility 100, best practices 100, SEO 100. Run `tools/lighthouse.sh`.
 
 ## Content sources
 
-Everything on the site traces to a public source. Research notes live in `docs/research/`.
+Everything on the site traces to a public source. Notes live in `docs/research/` (see its README for caveats).
 
-- Menu, prices and franchise formats: the official menu photo and franchise page on theburgercompany.co.
-- Founder and growth facts: ET HospitalityWorld, ET Retail, The Weekend Leader, DNA India, Hotelier India, Hospibuz.
+- Menu and prices: the official menu photo. Franchise formats: the official franchise page and ET Retail (27 Aug 2025).
+- Founders: The Weekend Leader (Jan 2023), ET HospitalityWorld (Jan 2022), Corporate Junction (Mar 2023), theburgercompany.co. Interview: Curly Tales, Stories From Bharat (23 Nov 2022).
 - Ratings, outlets and review quotes: public Zomato, Swiggy, Magicpin, District, Tripadvisor and Google pages. Quotes are lightly trimmed.
-- Outlet counts and some franchise figures conflict between sources and years. The site uses the brand's own numbers (100+ outlets, 40+ cities) and cites the rest. Re-verify before any real-world use.
+- Outlet counts and some franchise figures differ between sources and years. The site uses the brand's own numbers (100+ outlets, 40+ cities) and cites the rest. Re-verify before real-world use.
 
-## Files
-
-```
-index.html  menu.html     pages (shared header, footer and overlays are duplicated by hand)
-styles.css                design system and all components
-menu-data.js              brand, categories, 72 items, add-ons, reviews, ratings
-site-data.js              outlets and franchise formats
-order-logic.js            pure cart, filter and validation logic (unit tested)
-fx.js                     motion layer
-app.js                    rendering, menu page, cart, customiser, checkout
-tests/                    node --test
-```
-
-## Run and test
+## Run, build, test
 
 ```bash
-python3 -m http.server 8080          # then open http://localhost:8080
-node --test tests/*.test.mjs         # Node 22+, 13 tests
+python3 tools/build.py            # rebuild pages and CSS from src/
+node --test tests/*.test.mjs      # Node 22+: logic, data and site-integrity tests
+node tools/serve-gzip.mjs . 8080  # local server with gzip, like GitHub Pages
+tools/lighthouse.sh               # audit every page (needs Chrome)
 ```

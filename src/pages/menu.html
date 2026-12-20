@@ -1,0 +1,60 @@
+    <section class="menu-hero on-ink" aria-labelledby="menu-title">
+      <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-dots"></span></div>
+      <div class="container menu-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Menu</span></nav>
+          <h1 id="menu-title" class="split-lines" data-split><span class="line" style="--i:0"><span>The <em>menu</em></span></span></h1>
+          <p data-reveal style="--d:2">Every dish with its price, sorted and searchable. Tap a dish to customise it, make it a meal for +₹89 and add dips.</p>
+          <div class="hero-proof" data-reveal style="--d:3">
+            <span class="chip"><strong>72</strong> dishes</span>
+            <span class="chip"><strong>17</strong> categories</span>
+            <span class="chip"><strong>+₹89</strong> make it a meal</span>
+            <span class="chip">Extra 5% GST</span>
+          </div>
+        </div>
+        <div class="menu-hero-art" aria-hidden="true">
+          <img src="assets/menu/mr-crunchos.webp" alt="" width="640" height="640" />
+          <img src="assets/menu/watermelon-injector.webp" alt="" width="640" height="640" />
+        </div>
+      </div>
+    </section>
+
+    <div class="menu-bar" id="menu-bar">
+      <div class="container menu-bar-inner">
+        <div class="search-field">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <label class="sr-only" for="menu-search">Search the menu</label>
+          <input id="menu-search" type="search" placeholder="Search burgers, crunchos, fries, shakes…" autocomplete="off" enterkeyhint="search" />
+          <button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </div>
+        <div class="filter-chips-group">
+          <div class="segmented" id="diet-filters" role="group" aria-label="Filter by diet">
+            <button class="seg-btn" type="button" data-diet="all" aria-pressed="true">All</button>
+            <button class="seg-btn" type="button" data-diet="veg" aria-pressed="false"><span class="diet-dot" aria-hidden="true"></span><span>Veg</span></button>
+            <button class="seg-btn" type="button" data-diet="non-veg" aria-pressed="false"><span class="diet-dot diet-dot-nonveg" aria-hidden="true"></span><span>Non-Veg</span></button>
+          </div>
+          <div class="flag-group" id="flag-filters" role="group" aria-label="Filter by badge">
+            <button class="flag-btn" type="button" data-flag="spicy" aria-pressed="false"><svg class="icon icon-xs icon-red" aria-hidden="true"><use href="#icon-flame"></use></svg><span>Spicy</span></button>
+            <button class="flag-btn" type="button" data-flag="new" aria-pressed="false"><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-sparkle"></use></svg><span>New</span></button>
+          </div>
+          <div class="view-toggle" id="view-toggle" role="group" aria-label="Layout">
+            <button type="button" data-view="grid" aria-pressed="true" aria-label="Card view"><svg class="icon" aria-hidden="true"><use href="#icon-grid"></use></svg></button>
+            <button type="button" data-view="list" aria-pressed="false" aria-label="Compact list view"><svg class="icon" aria-hidden="true"><use href="#icon-list"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="cat-rail-wrap"><nav class="cat-rail" id="category-pills" aria-label="Menu categories"></nav></div>
+    </div>
+
+    <section class="menu-body" id="menu-body" aria-label="Menu items">
+      <div class="container">
+        <div class="menu-count-line"><span id="menu-count" aria-live="polite">Showing <b>72</b> dishes</span><button class="text-btn-danger" id="reset-filters-btn-top" type="button" hidden>Reset filters</button></div>
+        <div id="menu-sections"></div>
+        <div class="menu-empty" id="menu-empty" hidden>
+          <h3 class="display">Nothing matches</h3>
+          <p id="menu-empty-text">Try a different word or loosen the filters.</p>
+          <button class="btn btn-primary" id="reset-filters-btn" type="button">Reset filters</button>
+        </div>
+        <p class="menu-note"><b>Good to know.</b> All prices are in ₹ and exclude 5% GST. Meal upgrade (+₹89) adds Golden Fries and a chilled Coke to eligible burgers and crunchos. Prices follow the official TBC menu and can differ on delivery apps and between outlets.</p>
+      </div>
+    </section>

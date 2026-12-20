@@ -52,7 +52,7 @@
   const bar = $('#scroll-progress');
   const toTop = $('#to-top');
   const menuBar = $('#menu-bar');
-  const isMenuPage = document.body.classList.contains('page-menu');
+  const hasStickyBar = Boolean(document.querySelector('.menu-bar, .out-bar'));
   const parImgs = $$('[data-parallax-img]');
   let lastY = window.scrollY;
   let ticking = false;
@@ -64,7 +64,7 @@
     if (bar) bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
     if (toTop) toTop.classList.toggle('is-on', y > 900);
     if (menuBar) menuBar.classList.toggle('is-stuck', menuBar.getBoundingClientRect().top <= (header ? header.offsetHeight + 1 : 0));
-    if (header && !isMenuPage) {
+    if (header && !hasStickyBar) {
       const navOpen = $('#primary-nav') && $('#primary-nav').classList.contains('is-open');
       const down = y > lastY + 4;
       const up = y < lastY - 4;
@@ -193,7 +193,7 @@
     observe();
     bindPointerFx();
     bindDrag($('#timeline-scroll'));
-    onScroll();
+    requestAnimationFrame(onScroll);
     // split-lines headings: play once fonts are ready so the reveal doesn't jump
     (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => {
       document.documentElement.classList.add('fonts-ready');

@@ -1,0 +1,60 @@
+    <section class="page-hero on-ink" aria-labelledby="page-title">
+      <div class="hero-bg" aria-hidden="true"><span class="hero-glow"></span><span class="hero-dots"></span></div>
+      <div class="container page-hero-grid">
+        <div>
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Outlets</span></nav>
+          <h1 id="page-title" class="split-lines"><span class="line" style="--i:0"><span>Find your</span></span><span class="line" style="--i:1"><span>nearest <em>TBC</em></span></span></h1>
+          <p class="lead" data-reveal style="--d:3">100+ outlets across 40+ cities, from the NCR to Chennai and from metros to small towns. Search by city or area, then jump to the live listing for hours, photos and delivery.</p>
+          <div class="hero-proof" data-reveal style="--d:4">
+            <span class="chip"><strong data-count="100" data-suffix="+">100+</strong> outlets</span>
+            <span class="chip"><strong data-count="40" data-suffix="+">40+</strong> cities</span>
+            <span class="chip">Dine-in · takeaway · delivery</span>
+          </div>
+        </div>
+        <aside class="hero-card" data-reveal="zoom" aria-label="Where it started">
+          <small>Where it started</small>
+          <b>2018</b>
+          <p>Global Foyer Mall, Palam Vihar, Gurugram. A 250 sq ft shop that is still serving today.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="out-bar" id="out-bar">
+      <div class="container">
+        <div class="search-field">
+          <svg class="icon search-icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+          <label class="sr-only" for="outlet-search">Search outlets by city or area</label>
+          <input id="outlet-search" type="search" placeholder="Search a city or area, e.g. Dwarka, Pune, Sector 31" autocomplete="off" enterkeyhint="search" />
+          <button class="search-clear" id="outlet-search-clear" type="button" aria-label="Clear search" hidden><svg class="icon icon-xs" aria-hidden="true"><use href="#icon-close"></use></svg></button>
+        </div>
+        <div class="city-chips" id="city-chips" role="group" aria-label="Filter outlets by city"></div>
+      </div>
+    </div>
+
+    <section class="out-body" aria-labelledby="out-list-title">
+      <div class="container">
+        <h2 class="sr-only" id="out-list-title">Outlet list</h2>
+        <p class="out-count" id="out-count" aria-live="polite"></p>
+        <div class="outlet-grid" id="outlet-grid" style="margin-top:16px"></div>
+        <div class="out-empty" id="out-empty" hidden>
+          <h3 class="display">No outlet matches</h3>
+          <p>We list a sample of outlets here. Try a nearby city, or check Zomato and Swiggy for the full list.</p>
+          <button class="btn btn-primary" id="out-reset" type="button">Show all outlets</button>
+        </div>
+        <p class="disclaimer">This is a sample of the 100+ outlets, collected from public Zomato and Swiggy listings. Hours, availability and menus can differ by outlet, so check the listing before you head out. Ratings are shown per outlet exactly as each platform displays them.</p>
+      </div>
+    </section>
+
+    <section class="sec on-yellow" aria-labelledby="own-title">
+      <div class="container">
+        <div class="cta-band" data-reveal style="background:var(--ink)">
+          <div>
+            <p class="kicker is-yellow">Not in your city yet?</p>
+            <h2 class="display" id="own-title" style="margin-top:10px">Bring TBC to your town.</h2>
+            <p>TBC grows through franchise partners, with formats from a compact PICO to a premium dine-in. In 2022, more than half of its revenue came from tier-2, 3 and 4 cities.</p>
+          </div>
+          <div class="btns"><a class="btn btn-primary btn-lg" href="franchise.html"><span>Explore franchising</span><svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a></div>
+        </div>
+      </div>
+    </section>
+    <script type="application/ld+json">{{ld:outlets}}</script>
